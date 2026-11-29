@@ -66,39 +66,42 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-[#FAF9F6] px-4 py-10 text-[#141413]">
+    <div className="flex min-h-screen flex-col items-center justify-center bg-[#09090B] px-4 py-10 text-[#F4F4F5]">
       <div className="w-full max-w-md space-y-5">
         {/* Brand Header */}
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#0F766E] font-mono text-base font-bold text-white">
-            E
+          <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#10B981]/30 bg-[#10B981]/15 font-mono text-base font-bold text-[#10B981]">
+            U
           </div>
           <div>
-            <h1 className="text-lg font-bold tracking-tight text-[#141413]">
-              Ebenezer Proposals
-            </h1>
-            <p className="text-xs text-[#575652]">
-              Single-user workspace access
+            <div className="flex items-center gap-2">
+              <h1 className="font-mono text-lg font-bold tracking-tight text-[#F4F4F5]">
+                Upworker
+              </h1>
+              <span className="h-1.5 w-1.5 rounded-full bg-[#10B981]" />
+            </div>
+            <p className="text-xs text-[#A1A1AA]">
+              Ebenezer O. · Single-user workspace access
             </p>
           </div>
         </div>
 
         {/* Demo Mode Notice */}
         {IS_DEMO_MODE && (
-          <div className="rounded-xl border border-[#FDE68A] bg-[#FFFBEB] p-4">
+          <div className="rounded-xl border border-[#F59E0B]/30 bg-[#F59E0B]/10 p-4">
             <div className="flex items-start gap-2.5">
-              <AlertTriangleIcon className="mt-0.5 h-4 w-4 shrink-0 text-[#B45309]" />
+              <AlertTriangleIcon className="mt-0.5 h-4 w-4 shrink-0 text-[#F59E0B]" />
               <div className="space-y-2 text-xs">
-                <p className="font-semibold text-[#B45309]">
+                <p className="font-semibold text-[#F59E0B]">
                   Running in Local Demo Mode
                 </p>
-                <p className="leading-relaxed text-[#575652]">
+                <p className="leading-relaxed text-[#A1A1AA]">
                   Supabase environment variables (
-                  <code className="font-mono text-[#141413]">
+                  <code className="font-mono text-[#F4F4F5]">
                     NEXT_PUBLIC_SUPABASE_URL
                   </code>{" "}
                   and{" "}
-                  <code className="font-mono text-[#141413]">
+                  <code className="font-mono text-[#F4F4F5]">
                     NEXT_PUBLIC_SUPABASE_ANON_KEY
                   </code>
                   ) are not configured. Proposals are stored locally in your
@@ -106,9 +109,9 @@ export default function LoginPage() {
                 </p>
                 <Link
                   href="/"
-                  className="inline-flex min-h-[38px] items-center justify-center rounded-lg bg-[#0F766E] px-3.5 py-1.5 font-semibold text-white transition-colors hover:bg-[#115E59]"
+                  className="inline-flex min-h-[38px] items-center justify-center rounded-lg bg-[#10B981] px-3.5 py-1.5 font-semibold text-[#09090B] transition-colors hover:bg-[#34D399]"
                 >
-                  Open Demo Workspace
+                  Open Demo Studio
                 </Link>
               </div>
             </div>
@@ -116,17 +119,17 @@ export default function LoginPage() {
         )}
 
         {/* Sign-in Card */}
-        <div className="rounded-xl border border-[#E5E3DC] bg-white p-5 sm:p-6">
+        <div className="rounded-xl border border-white/[0.08] bg-[#111114] p-5 sm:p-6">
           <div className="mb-4 flex items-center justify-between">
-            <h2 className="text-base font-semibold text-[#141413]">Sign in</h2>
-            <span className="inline-flex items-center gap-1 font-mono text-[11px] font-medium text-[#0F766E]">
+            <h2 className="text-base font-semibold text-[#F4F4F5]">Sign in</h2>
+            <span className="inline-flex items-center gap-1 font-mono text-[11px] font-medium text-[#10B981]">
               <ShieldCheckIcon className="h-3.5 w-3.5" />
               Supabase Auth
             </span>
           </div>
 
           {/* Auth Mode Toggle */}
-          <div className="mb-4 grid grid-cols-2 gap-1.5 rounded-lg border border-[#E5E3DC] bg-[#FAF9F6] p-1">
+          <div className="mb-4 grid grid-cols-2 gap-1 rounded-lg border border-white/[0.08] bg-[#09090B] p-1">
             <button
               type="button"
               onClick={() => {
@@ -135,8 +138,8 @@ export default function LoginPage() {
               }}
               className={`min-h-[36px] rounded-md px-3 py-1.5 text-xs font-semibold transition-colors ${
                 authMode === "password"
-                  ? "bg-white text-[#141413] shadow-xs"
-                  : "text-[#575652] hover:text-[#141413]"
+                  ? "bg-[#18181B] text-[#F4F4F5] ring-1 ring-white/[0.12]"
+                  : "text-[#A1A1AA] hover:text-[#F4F4F5]"
               }`}
             >
               Password
@@ -149,8 +152,8 @@ export default function LoginPage() {
               }}
               className={`min-h-[36px] rounded-md px-3 py-1.5 text-xs font-semibold transition-colors ${
                 authMode === "magic_link"
-                  ? "bg-white text-[#141413] shadow-xs"
-                  : "text-[#575652] hover:text-[#141413]"
+                  ? "bg-[#18181B] text-[#F4F4F5] ring-1 ring-white/[0.12]"
+                  : "text-[#A1A1AA] hover:text-[#F4F4F5]"
               }`}
             >
               Magic Link
@@ -161,7 +164,7 @@ export default function LoginPage() {
             <div>
               <label
                 htmlFor="login-email"
-                className="mb-1 block text-xs font-medium text-[#575652]"
+                className="mb-1 block text-xs font-medium text-[#A1A1AA]"
               >
                 Allowed Email
               </label>
@@ -174,7 +177,7 @@ export default function LoginPage() {
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="ebenezer@example.com"
                 disabled={IS_DEMO_MODE}
-                className="min-h-[42px] w-full rounded-lg border border-[#E5E3DC] bg-[#FAF9F6] px-3 py-2 text-sm text-[#141413] placeholder:text-[#575652]/60 focus:border-[#0F766E] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0F766E]/15 disabled:opacity-60"
+                className="min-h-[42px] w-full rounded-lg border border-white/[0.08] bg-[#09090B] px-3 py-2 text-sm text-[#F4F4F5] placeholder:text-[#71717A] focus:border-[#10B981]/60 focus:outline-none focus:ring-1 focus:ring-[#10B981]/40 disabled:opacity-50"
               />
             </div>
 
@@ -182,7 +185,7 @@ export default function LoginPage() {
               <div>
                 <label
                   htmlFor="login-password"
-                  className="mb-1 block text-xs font-medium text-[#575652]"
+                  className="mb-1 block text-xs font-medium text-[#A1A1AA]"
                 >
                   Password
                 </label>
@@ -195,7 +198,7 @@ export default function LoginPage() {
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••••••"
                   disabled={IS_DEMO_MODE}
-                  className="min-h-[42px] w-full rounded-lg border border-[#E5E3DC] bg-[#FAF9F6] px-3 py-2 text-sm text-[#141413] placeholder:text-[#575652]/60 focus:border-[#0F766E] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0F766E]/15 disabled:opacity-60"
+                  className="min-h-[42px] w-full rounded-lg border border-white/[0.08] bg-[#09090B] px-3 py-2 text-sm text-[#F4F4F5] placeholder:text-[#71717A] focus:border-[#10B981]/60 focus:outline-none focus:ring-1 focus:ring-[#10B981]/40 disabled:opacity-50"
                 />
               </div>
             )}
@@ -203,7 +206,7 @@ export default function LoginPage() {
             {error && (
               <div
                 role="alert"
-                className="flex items-start gap-2 rounded-lg border border-[#FECACA] bg-[#FEF2F2] px-3 py-2 text-xs text-[#B91C1C]"
+                className="flex items-start gap-2 rounded-lg border border-[#EF4444]/30 bg-[#EF4444]/10 px-3 py-2 text-xs text-[#EF4444]"
               >
                 <AlertTriangleIcon className="mt-0.5 h-4 w-4 shrink-0" />
                 <span>{error}</span>
@@ -211,7 +214,7 @@ export default function LoginPage() {
             )}
 
             {magicLinkSent && (
-              <div className="flex items-start gap-2 rounded-lg border border-[#99F6E4] bg-[#F0FDFA] px-3 py-2 text-xs text-[#0F766E]">
+              <div className="flex items-start gap-2 rounded-lg border border-[#10B981]/30 bg-[#10B981]/10 px-3 py-2 text-xs text-[#10B981]">
                 <CheckIcon className="mt-0.5 h-4 w-4 shrink-0" />
                 <span>
                   Magic link sent to <strong>{email}</strong>. Check your inbox
@@ -223,7 +226,7 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={IS_DEMO_MODE || loading}
-              className="flex min-h-[44px] w-full items-center justify-center rounded-lg bg-[#0F766E] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#115E59] disabled:cursor-not-allowed disabled:opacity-50"
+              className="flex min-h-[44px] w-full items-center justify-center rounded-lg bg-[#10B981] px-4 py-2.5 text-sm font-semibold text-[#09090B] transition-colors hover:bg-[#34D399] disabled:cursor-not-allowed disabled:opacity-45"
             >
               {loading
                 ? "Signing in..."
@@ -237,9 +240,9 @@ export default function LoginPage() {
         <div className="text-center">
           <Link
             href="/"
-            className="text-xs font-medium text-[#575652] hover:text-[#141413]"
+            className="text-xs font-medium text-[#A1A1AA] hover:text-[#F4F4F5]"
           >
-            &larr; Back to Proposal Workspace
+            &larr; Back to Proposal Studio
           </Link>
         </div>
       </div>

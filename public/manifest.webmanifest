@@ -1,13 +1,13 @@
 {
-  "name": "Ebenezer Proposals",
-  "short_name": "Proposals",
-  "description": "High-signal Upwork proposal workspace with verified proof matching and humanized lint.",
+  "name": "Upworker — Proposal Command Center",
+  "short_name": "Upworker",
+  "description": "Obsidian Command Center & Tactical Sentence Rhythm Studio for Ebenezer O.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "theme_color": "#0F766E",
-  "background_color": "#FAF9F6",
+  "theme_color": "#09090B",
+  "background_color": "#09090B",
   "icons": [
     {
       "src": "/icons/icon-192.png",

@@ -58,7 +58,6 @@ export function ProposalWorkspace() {
   const activeProposal =
     proposals.find((p) => p.id === activeProposalId) ?? null;
 
-  // Load saved proposals
   useEffect(() => {
     let cancelled = false;
     const load = async () => {
@@ -97,7 +96,6 @@ export function ProposalWorkspace() {
     };
   }, []);
 
-  // Load verified knowledge base
   useEffect(() => {
     let cancelled = false;
     const loadKnowledge = async () => {
@@ -249,7 +247,7 @@ export function ProposalWorkspace() {
               body: data.body ?? currentAngle.body,
               hookPreview:
                 data.hookPreview ??
-                (data.body ?? currentAngle.body).slice(0, 140),
+                (data.body ?? currentAngle.body).slice(0, 160),
               lint: data.lint ?? currentAngle.lint,
             };
 
@@ -307,7 +305,7 @@ export function ProposalWorkspace() {
               ? {
                   ...angle,
                   body: nextBody,
-                  hookPreview: nextBody.slice(0, 140),
+                  hookPreview: nextBody.slice(0, 160),
                   lint: {
                     ...angle.lint,
                     wordCount: words,
@@ -351,45 +349,80 @@ export function ProposalWorkspace() {
   const showMobileStickyBar = activeTab === "generate" && Boolean(activeProposal);
 
   return (
-    <div className="min-h-screen bg-[#FAF9F6] text-[#141413]">
-      {/* Top Bar */}
-      <header className="sticky top-0 z-30 border-b border-[#E5E3DC] bg-[#FAF9F6]/95 backdrop-blur-sm">
-        <div className="mx-auto max-w-6xl px-3.5 py-3 sm:px-6">
+    <div className="min-h-screen bg-[#09090B] text-[#F4F4F5]">
+      {/* Obsidian Command Top Bar */}
+      <header className="sticky top-0 z-30 border-b border-white/[0.08] bg-[#09090B]/90 backdrop-blur-md">
+        <div className="mx-auto max-w-[1440px] px-3.5 py-3 sm:px-6">
           <div className="flex flex-wrap items-center justify-between gap-2.5">
-            {/* Identity & Live Profile Badge */}
-            <div className="flex min-w-0 items-center gap-2.5">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#0F766E] font-mono text-sm font-bold text-white">
-                E
+            {/* Wordmark & Live Profile Pill */}
+            <div className="flex min-w-0 items-center gap-3">
+              <div className="flex items-center gap-2">
+                <span className="h-2 w-2 shrink-0 rounded-full bg-[#10B981]" />
+                <span className="font-mono text-sm font-bold tracking-tight text-[#F4F4F5] sm:text-base">
+                  Upworker
+                </span>
               </div>
-              <div className="min-w-0">
-                <div className="flex flex-wrap items-center gap-2">
-                  <h1 className="truncate text-sm font-bold tracking-tight text-[#141413] sm:text-base">
-                    Ebenezer O.
-                  </h1>
-                  <span className="inline-flex items-center gap-1 rounded-md border border-[#99F6E4] bg-[#F0FDFA] px-2 py-0.5 font-mono text-[11px] font-semibold text-[#0F766E]">
-                    <ShieldCheckIcon className="h-3 w-3" />
-                    Top Rated · 100% JSS
-                  </span>
-                </div>
-                <p className="hidden text-xs text-[#575652] sm:block">
-                  Klaviyo &amp; Lifecycle Retention Proposal Engine
-                </p>
-              </div>
+
+              <span className="hidden h-4 w-px bg-white/[0.08] sm:block" />
+
+              <span className="inline-flex min-w-0 items-center gap-1.5 rounded-md border border-white/[0.08] bg-[#111114] px-2.5 py-1 font-mono text-[11px] font-medium text-[#A1A1AA]">
+                <ShieldCheckIcon className="h-3.5 w-3.5 shrink-0 text-[#10B981]" />
+                <span className="truncate text-[#F4F4F5]">
+                  Ebenezer O.
+                </span>
+                <span className="hidden text-[#71717A] sm:inline">
+                  · Top Rated · 100% JSS
+                </span>
+              </span>
             </div>
 
-            {/* Sync Status & Auth */}
-            <div className="flex items-center gap-2">
+            {/* Desktop Segmented Switcher + Sync Status */}
+            <div className="flex items-center gap-2.5">
+              <nav
+                aria-label="Workspace Sections"
+                className="hidden items-center gap-1 rounded-lg border border-white/[0.08] bg-[#111114] p-1 md:inline-flex"
+              >
+                {(
+                  [
+                    ["generate", "Studio"],
+                    ["tracker", "Tracker"],
+                    ["vault", "Proof Vault"],
+                  ] as Array<[ActiveTab, string]>
+                ).map(([tab, label]) => {
+                  const isActive = activeTab === tab;
+                  return (
+                    <button
+                      key={tab}
+                      type="button"
+                      onClick={() => setActiveTab(tab)}
+                      className={`inline-flex min-h-[32px] items-center gap-1.5 rounded-md px-3 py-1 text-xs font-semibold transition-colors ${
+                        isActive
+                          ? "bg-[#18181B] text-[#F4F4F5] ring-1 ring-white/[0.12]"
+                          : "text-[#A1A1AA] hover:text-[#F4F4F5]"
+                      }`}
+                    >
+                      <span>{label}</span>
+                      {tab === "tracker" && (
+                        <span className="rounded bg-[#09090B] px-1.5 py-0.5 font-mono text-[10px] text-[#A1A1AA] tabular-nums">
+                          {proposals.length}
+                        </span>
+                      )}
+                    </button>
+                  );
+                })}
+              </nav>
+
               <Link
                 href="/login"
                 className={`inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border px-2.5 py-1 font-mono text-[11px] font-medium transition-colors ${
                   isDemoMode
-                    ? "border-[#FDE68A] bg-[#FFFBEB] text-[#B45309] hover:bg-[#FEF3C7]"
-                    : "border-[#99F6E4] bg-[#F0FDFA] text-[#0F766E] hover:bg-[#CCFBF1]"
+                    ? "border-[#F59E0B]/30 bg-[#F59E0B]/10 text-[#F59E0B] hover:border-[#F59E0B]/50"
+                    : "border-[#10B981]/30 bg-[#10B981]/10 text-[#10B981] hover:border-[#10B981]/50"
                 }`}
               >
                 <span
                   className={`h-1.5 w-1.5 rounded-full ${
-                    isDemoMode ? "bg-[#B45309]" : "bg-[#0F766E]"
+                    isDemoMode ? "bg-[#F59E0B]" : "bg-[#10B981]"
                   }`}
                 />
                 {isDemoMode ? "Demo Mode" : "Cloud Sync"}
@@ -397,14 +430,14 @@ export function ProposalWorkspace() {
             </div>
           </div>
 
-          {/* 3-Tab Switcher */}
+          {/* Mobile Segmented Switcher */}
           <nav
-            aria-label="Workspace Sections"
-            className="mt-3 grid grid-cols-3 gap-1.5 rounded-xl border border-[#E5E3DC] bg-white p-1 sm:inline-grid sm:w-auto"
+            aria-label="Workspace Sections Mobile"
+            className="mt-2.5 grid grid-cols-3 gap-1 rounded-lg border border-white/[0.08] bg-[#111114] p-1 md:hidden"
           >
             {(
               [
-                ["generate", "Generate"],
+                ["generate", "Studio"],
                 ["tracker", `Tracker (${proposals.length})`],
                 ["vault", "Proof Vault"],
               ] as Array<[ActiveTab, string]>
@@ -415,10 +448,10 @@ export function ProposalWorkspace() {
                   key={tab}
                   type="button"
                   onClick={() => setActiveTab(tab)}
-                  className={`min-h-[38px] rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors sm:px-4 ${
+                  className={`min-h-[36px] rounded-md px-2 py-1 text-xs font-semibold transition-colors ${
                     isActive
-                      ? "bg-[#141413] text-white"
-                      : "text-[#575652] hover:bg-[#FAF9F6] hover:text-[#141413]"
+                      ? "bg-[#18181B] text-[#F4F4F5] ring-1 ring-white/[0.12]"
+                      : "text-[#A1A1AA] hover:text-[#F4F4F5]"
                   }`}
                 >
                   {label}
@@ -431,8 +464,8 @@ export function ProposalWorkspace() {
 
       {/* Main Content */}
       <main
-        className={`mx-auto max-w-6xl px-3.5 pt-5 sm:px-6 sm:pt-6 ${
-          showMobileStickyBar ? "pb-36 md:pb-10" : "pb-10"
+        className={`mx-auto max-w-[1440px] px-3.5 pt-4 sm:px-6 sm:pt-6 ${
+          showMobileStickyBar ? "pb-36 md:pb-12" : "pb-12"
         }`}
       >
         {activeTab === "generate" && (

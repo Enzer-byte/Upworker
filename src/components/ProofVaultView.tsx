@@ -50,7 +50,7 @@ export function ProofVaultView({
 
   if (isLoading) {
     return (
-      <div className="rounded-xl border border-[#E5E3DC] bg-white p-8 text-center text-sm text-[#575652]">
+      <div className="rounded-xl border border-white/[0.08] bg-[#111114] p-8 text-center text-sm text-[#A1A1AA]">
         Loading verified proof vault...
       </div>
     );
@@ -58,7 +58,7 @@ export function ProofVaultView({
 
   if (error || !knowledge) {
     return (
-      <div className="rounded-xl border border-[#FECACA] bg-[#FEF2F2] p-6 text-sm text-[#B91C1C]">
+      <div className="rounded-xl border border-[#EF4444]/30 bg-[#EF4444]/10 p-6 text-sm text-[#EF4444]">
         {error ?? "Unable to load Ebenezer's knowledge base from /api/knowledge."}
       </div>
     );
@@ -67,35 +67,35 @@ export function ProofVaultView({
   return (
     <div className="space-y-6">
       {/* Freelancer Snapshot & Search */}
-      <section className="rounded-xl border border-[#E5E3DC] bg-white p-4 sm:p-5">
+      <section className="rounded-xl border border-white/[0.08] bg-[#111114] p-4 sm:p-5">
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1 rounded-md border border-[#99F6E4] bg-[#F0FDFA] px-2 py-0.5 font-mono text-[11px] font-semibold text-[#0F766E]">
+              <span className="inline-flex items-center gap-1 rounded-md border border-[#10B981]/30 bg-[#10B981]/10 px-2 py-0.5 font-mono text-[11px] font-semibold text-[#10B981]">
                 <ShieldCheckIcon className="h-3.5 w-3.5" />
                 Verified Source
               </span>
-              <span className="font-mono text-xs text-[#575652]">
+              <span className="font-mono text-xs text-[#A1A1AA] tabular-nums">
                 {knowledge.freelancer.total_earnings} earned ·{" "}
                 {knowledge.freelancer.completed_jobs} completed jobs
               </span>
             </div>
-            <h2 className="mt-1.5 text-base font-semibold text-[#141413]">
+            <h2 className="mt-1.5 text-base font-semibold text-[#F4F4F5]">
               {knowledge.freelancer.name} — Proof Vault
             </h2>
-            <p className="text-xs text-[#575652]">
+            <p className="text-xs text-[#A1A1AA]">
               {knowledge.freelancer.headline}
             </p>
           </div>
 
           <div className="relative w-full md:w-72">
-            <SearchIcon className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#575652]" />
+            <SearchIcon className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#71717A]" />
             <input
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Filter case studies, metrics..."
-              className="min-h-[40px] w-full rounded-lg border border-[#E5E3DC] bg-[#FAF9F6] pl-9 pr-3 text-sm text-[#141413] placeholder:text-[#575652]/70 focus:border-[#0F766E] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0F766E]/15"
+              className="min-h-[40px] w-full rounded-lg border border-white/[0.08] bg-[#09090B] pl-9 pr-3 text-sm text-[#F4F4F5] placeholder:text-[#71717A] focus:border-[#10B981]/60 focus:outline-none focus:ring-1 focus:ring-[#10B981]/40"
             />
           </div>
         </div>
@@ -103,27 +103,27 @@ export function ProofVaultView({
 
       {/* Case Studies */}
       <section aria-label="Verified Case Studies" className="space-y-3">
-        <h3 className="text-sm font-semibold uppercase tracking-wider text-[#575652]">
+        <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-[#A1A1AA]">
           Case Studies ({filteredCaseStudies.length})
         </h3>
         <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
           {filteredCaseStudies.map((cs) => (
             <article
               key={cs.id}
-              className="flex flex-col justify-between rounded-xl border border-[#E5E3DC] bg-white p-4"
+              className="flex flex-col justify-between rounded-xl border border-white/[0.08] bg-[#111114] p-4 transition-colors hover:border-white/[0.16]"
             >
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="font-mono text-xs font-semibold text-[#0F766E]">
+                  <span className="font-mono text-xs font-semibold text-[#10B981]">
                     {cs.client ?? "Verified Client"}
                   </span>
                   {cs.esp && (
-                    <span className="rounded border border-[#E5E3DC] bg-[#FAF9F6] px-2 py-0.5 font-mono text-[11px] text-[#141413]">
+                    <span className="rounded border border-white/[0.08] bg-[#18181B] px-2 py-0.5 font-mono text-[11px] text-[#F4F4F5]">
                       {cs.esp}
                     </span>
                   )}
                 </div>
-                <h4 className="mt-1 text-sm font-semibold text-[#141413]">
+                <h4 className="mt-1 text-sm font-semibold text-[#F4F4F5]">
                   {cs.title}
                 </h4>
 
@@ -131,17 +131,17 @@ export function ProofVaultView({
                   {cs.metrics.map((metric, idx) => (
                     <li
                       key={idx}
-                      className="flex items-start justify-between gap-2 rounded-md border border-[#E5E3DC] bg-[#FAF9F6] px-2.5 py-1.5 text-xs text-[#141413]"
+                      className="flex items-start justify-between gap-2 rounded-md border border-white/[0.06] bg-[#18181B] px-2.5 py-1.5 text-xs text-[#F4F4F5]"
                     >
                       <span className="font-mono leading-relaxed">{metric}</span>
                       <button
                         type="button"
                         onClick={() => handleCopy(metric, `${cs.id}-m-${idx}`)}
                         title="Copy metric"
-                        className="shrink-0 rounded p-1 text-[#575652] hover:bg-white hover:text-[#141413]"
+                        className="shrink-0 rounded p-1 text-[#A1A1AA] hover:bg-[#111114] hover:text-[#F4F4F5]"
                       >
                         {copiedKey === `${cs.id}-m-${idx}` ? (
-                          <CheckIcon className="h-3.5 w-3.5 text-[#0F766E]" />
+                          <CheckIcon className="h-3.5 w-3.5 text-[#10B981]" />
                         ) : (
                           <CopyIcon className="h-3.5 w-3.5" />
                         )}
@@ -152,8 +152,8 @@ export function ProofVaultView({
               </div>
 
               {(cs.contract_amount || cs.portfolio_url) && (
-                <div className="mt-3 flex items-center justify-between border-t border-[#E5E3DC] pt-2.5 text-xs text-[#575652]">
-                  <span className="font-mono">
+                <div className="mt-3 flex items-center justify-between border-t border-white/[0.08] pt-2.5 text-xs text-[#71717A]">
+                  <span className="font-mono tabular-nums">
                     {cs.contract_amount ?? cs.dates ?? ""}
                   </span>
                   {cs.portfolio_url && (
@@ -161,7 +161,7 @@ export function ProofVaultView({
                       href={cs.portfolio_url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 font-medium text-[#0F766E] hover:underline"
+                      className="inline-flex items-center gap-1 font-medium text-[#10B981] hover:underline"
                     >
                       Portfolio
                       <ExternalLinkIcon className="h-3 w-3" />
@@ -176,23 +176,23 @@ export function ProofVaultView({
 
       {/* Certifications */}
       <section aria-label="Verified Certifications" className="space-y-3">
-        <h3 className="text-sm font-semibold uppercase tracking-wider text-[#575652]">
+        <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-[#A1A1AA]">
           Certifications ({knowledge.certifications.length})
         </h3>
         <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
           {knowledge.certifications.map((cert) => (
             <div
               key={cert.certification_id}
-              className="flex items-start justify-between gap-3 rounded-xl border border-[#E5E3DC] bg-white p-4"
+              className="flex items-start justify-between gap-3 rounded-xl border border-white/[0.08] bg-[#111114] p-4"
             >
               <div className="min-w-0">
-                <div className="text-xs font-medium text-[#0F766E]">
+                <div className="text-xs font-medium text-[#10B981]">
                   {cert.provider}
                 </div>
-                <h4 className="mt-0.5 text-sm font-semibold text-[#141413]">
+                <h4 className="mt-0.5 text-sm font-semibold text-[#F4F4F5]">
                   {cert.name}
                 </h4>
-                <p className="mt-1 font-mono text-[11px] text-[#575652]">
+                <p className="mt-1 font-mono text-[11px] text-[#71717A] tabular-nums">
                   Issued {cert.issued} · Expires {cert.expires}
                 </p>
               </div>
@@ -201,7 +201,7 @@ export function ProofVaultView({
                   href={cert.credential_url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[36px] shrink-0 items-center gap-1 rounded-lg border border-[#E5E3DC] bg-[#FAF9F6] px-2.5 py-1.5 text-xs font-medium text-[#141413] hover:bg-[#F4F2EC]"
+                  className="inline-flex min-h-[34px] shrink-0 items-center gap-1 rounded-lg border border-white/[0.08] bg-[#18181B] px-2.5 py-1.5 text-xs font-medium text-[#F4F4F5] hover:border-white/[0.16]"
                 >
                   Verify
                   <ExternalLinkIcon className="h-3 w-3" />
@@ -214,31 +214,31 @@ export function ProofVaultView({
 
       {/* Brand Experience */}
       <section aria-label="Brand Experience" className="space-y-3">
-        <h3 className="text-sm font-semibold uppercase tracking-wider text-[#575652]">
+        <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-[#A1A1AA]">
           Brand Experience ({knowledge.brand_experience.length})
         </h3>
         <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
           {knowledge.brand_experience.map((brand, idx) => (
             <div
               key={`${brand.brand}-${idx}`}
-              className="rounded-xl border border-[#E5E3DC] bg-white p-3.5"
+              className="rounded-xl border border-white/[0.08] bg-[#111114] p-3.5"
             >
               <div className="flex items-center justify-between gap-2">
-                <h4 className="text-sm font-semibold text-[#141413]">
+                <h4 className="text-sm font-semibold text-[#F4F4F5]">
                   {brand.brand}
                 </h4>
                 {brand.region && (
-                  <span className="font-mono text-[11px] text-[#575652]">
+                  <span className="font-mono text-[11px] text-[#71717A]">
                     {brand.region}
                   </span>
                 )}
               </div>
-              <p className="mt-0.5 text-xs text-[#575652]">{brand.vertical}</p>
+              <p className="mt-0.5 text-xs text-[#A1A1AA]">{brand.vertical}</p>
               <div className="mt-2 flex flex-wrap gap-1">
                 {brand.stack.map((tech) => (
                   <span
                     key={tech}
-                    className="rounded border border-[#E5E3DC] bg-[#FAF9F6] px-1.5 py-0.5 font-mono text-[10px] text-[#141413]"
+                    className="rounded border border-white/[0.08] bg-[#18181B] px-1.5 py-0.5 font-mono text-[10px] text-[#F4F4F5]"
                   >
                     {tech}
                   </span>
@@ -251,27 +251,27 @@ export function ProofVaultView({
 
       {/* Client Testimonials */}
       <section aria-label="Client Testimonials" className="space-y-3">
-        <h3 className="text-sm font-semibold uppercase tracking-wider text-[#575652]">
+        <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-[#A1A1AA]">
           Client Testimonials ({knowledge.testimonials.length})
         </h3>
         <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
           {knowledge.testimonials.map((t, idx) => (
             <blockquote
               key={idx}
-              className="rounded-xl border border-[#E5E3DC] bg-white p-4"
+              className="rounded-xl border border-white/[0.08] bg-[#111114] p-4"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="font-mono text-xs font-semibold text-[#0F766E]">
+                <span className="font-mono text-xs font-semibold text-[#10B981] tabular-nums">
                   {t.rating.toFixed(1)} ★ · {t.amount}
                 </span>
-                <span className="font-mono text-[11px] text-[#575652]">
+                <span className="font-mono text-[11px] text-[#71717A]">
                   {t.dates}
                 </span>
               </div>
-              <p className="mt-1 text-xs font-semibold text-[#141413]">
+              <p className="mt-1 text-xs font-semibold text-[#F4F4F5]">
                 {t.job_title}
               </p>
-              <p className="mt-2 text-xs leading-relaxed text-[#575652]">
+              <p className="mt-2 text-xs leading-relaxed text-[#A1A1AA]">
                 &ldquo;{t.quote}&rdquo;
               </p>
               {t.endorsements.length > 0 && (
@@ -279,7 +279,7 @@ export function ProofVaultView({
                   {t.endorsements.map((e) => (
                     <span
                       key={e}
-                      className="rounded-md border border-[#99F6E4] bg-[#F0FDFA] px-2 py-0.5 text-[11px] font-medium text-[#0F766E]"
+                      className="rounded-md border border-[#10B981]/25 bg-[#10B981]/10 px-2 py-0.5 text-[11px] font-medium text-[#10B981]"
                     >
                       {e}
                     </span>

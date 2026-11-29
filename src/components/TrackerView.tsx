@@ -23,32 +23,32 @@ const OUTCOME_OPTIONS: Array<{
   {
     value: "draft",
     label: "Draft",
-    activeClass: "border-[#D0CEC5] bg-[#F4F2EC] text-[#141413]",
+    activeClass: "border-white/[0.16] bg-[#18181B] text-[#F4F4F5]",
   },
   {
     value: "sent",
     label: "Sent",
-    activeClass: "border-[#0F766E] bg-[#F0FDFA] text-[#0F766E]",
+    activeClass: "border-[#10B981]/35 bg-[#10B981]/15 text-[#10B981]",
   },
   {
     value: "viewed",
     label: "Viewed",
-    activeClass: "border-[#B45309] bg-[#FFFBEB] text-[#B45309]",
+    activeClass: "border-[#F59E0B]/35 bg-[#F59E0B]/15 text-[#F59E0B]",
   },
   {
     value: "interview",
     label: "Interview",
-    activeClass: "border-[#0F766E] bg-[#0F766E] text-white",
+    activeClass: "border-[#10B981] bg-[#10B981] text-[#09090B]",
   },
   {
     value: "hired",
     label: "Hired",
-    activeClass: "border-[#141413] bg-[#141413] text-white",
+    activeClass: "border-[#F4F4F5] bg-[#F4F4F5] text-[#09090B]",
   },
   {
     value: "archived",
     label: "Archived",
-    activeClass: "border-[#E5E3DC] bg-[#FAF9F6] text-[#575652]",
+    activeClass: "border-white/[0.08] bg-[#09090B] text-[#71717A]",
   },
 ];
 
@@ -120,17 +120,17 @@ export function TrackerView({
       {/* Filter & Search Bar */}
       <section
         aria-label="Filter Proposals"
-        className="rounded-xl border border-[#E5E3DC] bg-white p-3.5 sm:p-4"
+        className="rounded-xl border border-white/[0.08] bg-[#111114] p-3.5 sm:p-4"
       >
         <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
           <div className="relative flex-1 md:max-w-xs">
-            <SearchIcon className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#575652]" />
+            <SearchIcon className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#71717A]" />
             <input
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search job title, ESP, vertical..."
-              className="min-h-[40px] w-full rounded-lg border border-[#E5E3DC] bg-[#FAF9F6] pl-9 pr-3 text-sm text-[#141413] placeholder:text-[#575652]/70 focus:border-[#0F766E] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0F766E]/15"
+              className="min-h-[40px] w-full rounded-lg border border-white/[0.08] bg-[#09090B] pl-9 pr-3 text-sm text-[#F4F4F5] placeholder:text-[#71717A] focus:border-[#10B981]/60 focus:outline-none focus:ring-1 focus:ring-[#10B981]/40"
             />
           </div>
 
@@ -140,8 +140,8 @@ export function TrackerView({
               onClick={() => setStatusFilter("all")}
               className={`min-h-[34px] rounded-lg border px-2.5 py-1 text-xs font-medium transition-colors ${
                 statusFilter === "all"
-                  ? "border-[#141413] bg-[#141413] text-white"
-                  : "border-[#E5E3DC] bg-[#FAF9F6] text-[#575652] hover:text-[#141413]"
+                  ? "border-white/[0.16] bg-[#18181B] text-[#F4F4F5]"
+                  : "border-white/[0.08] bg-[#09090B] text-[#A1A1AA] hover:text-[#F4F4F5]"
               }`}
             >
               All ({proposals.length})
@@ -153,8 +153,8 @@ export function TrackerView({
                 onClick={() => setStatusFilter(opt.value)}
                 className={`min-h-[34px] rounded-lg border px-2.5 py-1 text-xs font-medium transition-colors ${
                   statusFilter === opt.value
-                    ? "border-[#141413] bg-[#141413] text-white"
-                    : "border-[#E5E3DC] bg-[#FAF9F6] text-[#575652] hover:text-[#141413]"
+                    ? "border-white/[0.16] bg-[#18181B] text-[#F4F4F5]"
+                    : "border-white/[0.08] bg-[#09090B] text-[#A1A1AA] hover:text-[#F4F4F5]"
                 }`}
               >
                 {opt.label}
@@ -167,18 +167,18 @@ export function TrackerView({
       {/* Proposals List */}
       <section aria-label="Saved Proposals" className="space-y-3">
         {isLoading ? (
-          <div className="rounded-xl border border-[#E5E3DC] bg-white p-8 text-center text-sm text-[#575652]">
+          <div className="rounded-xl border border-white/[0.08] bg-[#111114] p-8 text-center text-sm text-[#A1A1AA]">
             Loading saved proposals...
           </div>
         ) : filtered.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-[#D0CEC5] bg-white/70 p-8 text-center">
-            <FileTextIcon className="mx-auto h-6 w-6 text-[#575652]" />
-            <p className="mt-2 text-sm font-medium text-[#141413]">
+          <div className="rounded-xl border border-dashed border-white/[0.12] bg-[#111114]/70 p-8 text-center">
+            <FileTextIcon className="mx-auto h-6 w-6 text-[#71717A]" />
+            <p className="mt-2 text-sm font-medium text-[#F4F4F5]">
               No matching proposals
             </p>
-            <p className="mt-1 text-xs text-[#575652]">
+            <p className="mt-1 text-xs text-[#A1A1AA]">
               {proposals.length === 0
-                ? "Generate your first proposal in the Generate tab to start tracking outcomes."
+                ? "Generate your first proposal in the Studio tab to start tracking outcomes."
                 : "Try clearing your search or status filter."}
             </p>
           </div>
@@ -189,32 +189,32 @@ export function TrackerView({
             return (
               <article
                 key={item.id}
-                className="rounded-xl border border-[#E5E3DC] bg-white p-4 transition-colors hover:border-[#D0CEC5]"
+                className="rounded-xl border border-white/[0.08] bg-[#111114] p-4 transition-colors hover:border-white/[0.16]"
               >
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-mono text-[11px] font-semibold text-[#0F766E] tabular-nums">
+                      <span className="font-mono text-[11px] font-semibold text-[#10B981] tabular-nums">
                         Fit {item.analysis.fitScore}/100
                       </span>
-                      <span className="text-xs text-[#575652]">
+                      <span className="text-xs text-[#A1A1AA]">
                         · {item.analysis.clientVertical}
                       </span>
                       {item.analysis.detectedEsps.slice(0, 3).map((esp) => (
                         <span
                           key={esp}
-                          className="rounded border border-[#E5E3DC] bg-[#FAF9F6] px-1.5 py-0.5 font-mono text-[10px] text-[#141413]"
+                          className="rounded border border-white/[0.08] bg-[#18181B] px-1.5 py-0.5 font-mono text-[10px] text-[#F4F4F5]"
                         >
                           {esp}
                         </span>
                       ))}
                     </div>
 
-                    <h3 className="mt-1 text-sm font-semibold text-[#141413] sm:text-base">
+                    <h3 className="mt-1.5 text-sm font-semibold text-[#F4F4F5] sm:text-base">
                       {item.jobTitle}
                     </h3>
 
-                    <div className="mt-1 flex flex-wrap items-center gap-3 text-xs text-[#575652]">
+                    <div className="mt-1 flex flex-wrap items-center gap-3 text-xs text-[#71717A]">
                       <span>
                         {new Date(item.createdAt).toLocaleDateString("en-US", {
                           month: "short",
@@ -223,14 +223,16 @@ export function TrackerView({
                         })}
                       </span>
                       {activeAngle && (
-                        <span>Angle: {activeAngle.label}</span>
+                        <span className="text-[#A1A1AA]">
+                          Angle: {activeAngle.label}
+                        </span>
                       )}
                       {item.jobUrl && (
                         <a
                           href={item.jobUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 text-[#0F766E] hover:underline"
+                          className="inline-flex items-center gap-1 text-[#10B981] hover:underline"
                         >
                           Job Post
                           <ExternalLinkIcon className="h-3 w-3" />
@@ -242,15 +244,15 @@ export function TrackerView({
                   <button
                     type="button"
                     onClick={() => onOpenProposal(item)}
-                    className="min-h-[38px] shrink-0 rounded-lg border border-[#E5E3DC] bg-[#FAF9F6] px-3 py-1.5 text-xs font-semibold text-[#141413] transition-colors hover:border-[#D0CEC5] hover:bg-[#F4F2EC]"
+                    className="min-h-[36px] shrink-0 rounded-lg border border-white/[0.08] bg-[#18181B] px-3 py-1.5 text-xs font-semibold text-[#F4F4F5] transition-colors hover:border-white/[0.16]"
                   >
-                    Open Draft
+                    Open in Studio
                   </button>
                 </div>
 
                 {/* One-tap Outcome Status Pills */}
-                <div className="mt-3 flex flex-wrap items-center gap-1.5 border-t border-[#E5E3DC] pt-3">
-                  <span className="mr-1 text-[11px] font-medium text-[#575652]">
+                <div className="mt-3 flex flex-wrap items-center gap-1.5 border-t border-white/[0.08] pt-3">
+                  <span className="mr-1 text-[11px] font-medium text-[#71717A]">
                     Outcome:
                   </span>
                   {OUTCOME_OPTIONS.map((opt) => {
@@ -264,7 +266,7 @@ export function TrackerView({
                         className={`min-h-[32px] rounded-md border px-2.5 py-1 text-xs font-medium transition-colors disabled:opacity-50 ${
                           isCurrent
                             ? opt.activeClass
-                            : "border-[#E5E3DC] bg-white text-[#575652] hover:bg-[#FAF9F6] hover:text-[#141413]"
+                            : "border-white/[0.08] bg-[#09090B] text-[#A1A1AA] hover:border-white/[0.16] hover:text-[#F4F4F5]"
                         }`}
                       >
                         {opt.label}
@@ -291,11 +293,11 @@ function SummaryCard({
   accent?: boolean;
 }) {
   return (
-    <div className="rounded-xl border border-[#E5E3DC] bg-white px-3.5 py-3">
-      <div className="text-xs font-medium text-[#575652]">{label}</div>
+    <div className="rounded-xl border border-white/[0.08] bg-[#111114] px-3.5 py-3">
+      <div className="text-xs font-medium text-[#A1A1AA]">{label}</div>
       <div
         className={`mt-1 font-mono text-2xl font-bold tabular-nums ${
-          accent && value > 0 ? "text-[#0F766E]" : "text-[#141413]"
+          accent && value > 0 ? "text-[#10B981]" : "text-[#F4F4F5]"
         }`}
       >
         {value}

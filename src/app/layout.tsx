@@ -12,21 +12,21 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-jetbrains-mono",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Ebenezer Proposals — Upwork Proposal & Proof Engine",
+  title: "Upworker — Obsidian Proposal Command Center",
   description:
-    "High-signal Upwork proposal workspace for Ebenezer O. with verified proof matching, trap detection, and humanized linting.",
+    "High-signal Upwork proposal studio for Ebenezer O. with trap scan, verified proof lock, and live sentence rhythm telemetry.",
   manifest: "/manifest.webmanifest",
-  applicationName: "Ebenezer Proposals",
+  applicationName: "Upworker",
   appleWebApp: {
     capable: true,
-    statusBarStyle: "default",
-    title: "Proposals",
+    statusBarStyle: "black-translucent",
+    title: "Upworker",
   },
   formatDetection: {
     telephone: false,
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0F766E",
+  themeColor: "#09090B",
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
@@ -62,15 +62,15 @@ export default function RootLayout({
     <html
       lang="en"
       data-type="software"
-      className={`${plusJakartaSans.variable} ${jetbrainsMono.variable}`}
+      className={`${plusJakartaSans.variable} ${jetbrainsMono.variable} dark`}
     >
       <head>
-        <meta name="theme-color" content="#0F766E" />
+        <meta name="theme-color" content="#09090B" />
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <link rel="manifest" href="/manifest.webmanifest" />
       </head>
-      <body className="min-h-screen bg-[#FAF9F6] font-sans text-[#141413] antialiased selection:bg-[#0F766E]/15 selection:text-[#0F766E]">
+      <body className="min-h-screen bg-[#09090B] font-sans text-[#F4F4F5] antialiased selection:bg-[#10B981]/25 selection:text-[#10B981]">
         <PwaRegister />
         {children}
       </body>

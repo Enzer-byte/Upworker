@@ -1,0 +1,287 @@
+{
+  "source": "upwork-profile-transcript.md",
+  "extracted_date": "2026-11-28",
+  "freelancer": {
+    "name": "Ebenezer O.",
+    "account_name": "Ebenezer Obey",
+    "profile_url": "https://www.upwork.com/freelancers/~01b82599b66fdbf708",
+    "headline": "Klaviyo Email Expert | Flows, Segmentation & Campaigns for Shopify",
+    "hourly_rate": "$15.00/hr",
+    "job_success": "100% Job Success",
+    "badge": "Top Rated",
+    "total_earnings": "$4K+",
+    "total_jobs": 19,
+    "completed_jobs": 14,
+    "in_progress_jobs": 5,
+    "total_hours": 13,
+    "connects": 191,
+    "availability": "More than 30 hrs/week",
+    "open_to_contract_to_hire": true,
+    "avg_response_time": "0-4 hours",
+    "location": "Lagos, Nigeria",
+    "languages": ["English: Native or Bilingual"],
+    "verifications": ["ID: Verified", "Phone number: Verified"],
+    "education": {
+      "institution": "Ladoke Akintola University of Technology",
+      "degree": "Bachelor of Science (BS), Computer science",
+      "years": "2023-2027 (expected)"
+    }
+  },
+  "certifications": [
+    {
+      "name": "Klaviyo Product Certificate",
+      "provider": "klaviyo inc",
+      "issued": "August 2025",
+      "expires": "August 2027",
+      "certification_id": "158347192",
+      "credential_url": "https://credential.klaviyo.com/7a22e6a8-c4e7-42b3-90df-ac8eb72aac08#acc.yNir6Inc"
+    },
+    {
+      "name": "Klaviyo Deliverability Certificate",
+      "provider": "Klaviyo inc",
+      "issued": "June 2025",
+      "expires": "June 2027",
+      "certification_id": "149483140",
+      "credential_url": "https://credential.klaviyo.com/0de71207-fc6b-4e31-8f45-92bc71977eaf#acc.yki9VoP5"
+    }
+  ],
+  "case_studies": [
+    {
+      "id": "lacomia-92k",
+      "title": "92k+ Generated with Email Marketing on Klaviyo in 30 days",
+      "client": "Lacomia",
+      "esp": "Klaviyo",
+      "metrics": [
+        "$92K+ in Klaviyo-attributed revenue in 30 days (second month of working with this brand)",
+        "42% attributed revenue (after over 60 days)",
+        "40% increase in attributed email revenue for a beauty brand (from profile overview)"
+      ],
+      "actions": [
+        "Optimised their Email pop up strategy",
+        "Fixed Key Flows",
+        "Created a new Custom Campaign strategy and calendar",
+        "Fixed Segmentation"
+      ],
+      "portfolio_url": "https://www.upwork.com/freelancers/~01b82599b66fdbf708?p=1985226064302055424",
+      "attachment_filename": "Ebenezer-Obey-Email-Architects-Case-Study-8.pdf",
+      "attachment_url": "https://www.upwork.com/att/download/portfolio/persons/uid/1779242592069582848/profile/projects/files/f3c95f84-79bb-4efa-84ca-8d011a2ce13b"
+    },
+    {
+      "id": "shopify-klaviyo-0-to-23",
+      "title": "Email Automation Specialist for Klayvio Setup",
+      "esp": "Klaviyo",
+      "metrics": [
+        "Attributed email revenue rose from 0% to 23% in 14 days"
+      ],
+      "dates": "Jun 9, 2025 - Jul 23, 2025",
+      "contract_amount": "$600.00 Fixed price"
+    },
+    {
+      "id": "brevo-music-brand-14k",
+      "title": "Brevo Email Specialist - A player",
+      "esp": "Brevo",
+      "metrics": [
+        "Added extra $14k (Brevo Email Marketing Automation for a Music Brand)"
+      ],
+      "dates": "Apr 8, 2025 - May 28, 2025",
+      "contract_amount": "$600.00 Fixed price"
+    },
+    {
+      "id": "dtc-breadth-20-plus",
+      "title": "DTC eCommerce Brand Breadth",
+      "metrics": [
+        "20+ DTC eCommerce brands across beauty, wellness, fashion and food"
+      ]
+    }
+  ],
+  "brand_experience": [
+    {
+      "brand": "The Calming Kit",
+      "region": "Australia",
+      "vertical": "DTC wellness (sensory and calming products for children)",
+      "stack": ["Shopify", "Klaviyo"],
+      "dates": "July 2025 - Present",
+      "scope": [
+        "Klaviyo account setup optimization",
+        "Automated flow Optimization (welcome, abandoned cart/checkout, browse abandonment, post-purchase)",
+        "Customer segmentation based on behavior and purchase data",
+        "Campaign setup for product education and promotions",
+        "Deliverability best practices and ongoing list hygiene",
+        "Pop-up optimization"
+      ]
+    },
+    {
+      "brand": "Salty Vibes",
+      "region": "Australia",
+      "vertical": "DTC beauty and self-care",
+      "stack": ["Shopify", "Klaviyo"],
+      "dates": "June 2025 - Present",
+      "scope": [
+        "Klaviyo account management and flow optimization",
+        "Automated flow setup (welcome, abandoned cart/checkout, browse abandonment, post-purchase)",
+        "Promotional and Value campaign setup & scheduling",
+        "Customer segmentation for targeted messaging",
+        "Deliverability best practices and list hygiene support",
+        "Pop-up optimization"
+      ]
+    },
+    {
+      "brand": "EVRGRN",
+      "vertical": "DTC supplement (wellness and performance products)",
+      "stack": ["Shopify", "Klaviyo"],
+      "dates": "October 2025 - December 2025",
+      "scope": [
+        "Optimization of existing Klaviyo flows",
+        "Flow structure and trigger refinement",
+        "Content and timing adjustments for better engagement"
+      ]
+    },
+    {
+      "brand": "Krustic",
+      "vertical": "DTC consumer brand (sourdough tools)",
+      "stack": ["Shopify", "Klaviyo"],
+      "dates": "August 2025 - October 2025",
+      "scope": [
+        "Klaviyo email build and campaign setup",
+        "Email design optimized for mobile and desktop",
+        "Brand consistency and deliverability best practices"
+      ]
+    },
+    {
+      "brand": "BFCM Fashion Brand",
+      "vertical": "DTC fashion",
+      "stack": ["Klaviyo"],
+      "source": "Portfolio title: BFCM Fashion Brand Klaviyo Sale Email Template Design, Case Study",
+      "portfolio_url": "https://www.upwork.com/freelancers/~01b82599b66fdbf708?p=1863067519789375488"
+    },
+    {
+      "brand": "Niche International Brand",
+      "vertical": "eCommerce (Shopify)",
+      "stack": ["Shopify", "Klaviyo", "Omnisend"],
+      "dates": "Feb 13, 2026 - Apr 24, 2026",
+      "contract_amount": "$400.00 Fixed price",
+      "source": "Upwork job: Klaviyo Email Marketing Series Setup for Shopify"
+    }
+  ],
+  "testimonials": [
+    {
+      "rating": 5.0,
+      "job_title": "Brevo Email & SMS Automation Expert for DTC Fashion Brand (Shopify)",
+      "dates": "Dec 21, 2025 - Oct 15, 2026",
+      "amount": "$400.00 Fixed price",
+      "endorsements": ["Professional"],
+      "quote": "Ebenezer was professional, responsive, and knowledgeable throughout the engagement. He did a good job setting up our Omnisend email marketing campaigns and was easy to work with."
+    },
+    {
+      "rating": 5.0,
+      "job_title": "Klaviyo Email Marketing Series Setup for Shopify",
+      "dates": "Feb 13, 2026 - Apr 24, 2026",
+      "amount": "$400.00 Fixed price",
+      "endorsements": ["Committed to Quality", "Clear Communicator", "Detail Oriented"],
+      "quote": "Ebenezer is a great person to work with! He drafted stunning emails for a niche international brand with just a project brief. His attention to detail is commendable. I barely had to sit down and work on edits. He was extremely thorough with designing and then walking me through the results."
+    },
+    {
+      "rating": 5.0,
+      "job_title": "Klaviyo Flow Setup (Abandoned Cart, Browse, Post-Purchase) – Copy Provided",
+      "dates": "Dec 15, 2025 - Dec 23, 2025",
+      "amount": "$60.00 Fixed price",
+      "endorsements": [
+        "Collaborative",
+        "Committed to Quality",
+        "Solution Oriented",
+        "Clear Communicator",
+        "Accountable for Outcomes",
+        "Detail Oriented",
+        "Professional"
+      ],
+      "quote": "Great experience working together. Very kind, patient, and easy to communicate with. He followed references carefully, implemented feedback, and stayed responsive through revisions. I appreciated his professionalism and willingness to make sure everything was completed correctly. Would recommend and work with again."
+    },
+    {
+      "rating": 5.0,
+      "job_title": "Mailchimp Template Design Needed on a Budget",
+      "dates": "Aug 6, 2025 - Oct 30, 2025",
+      "amount": "$100.00 Fixed price",
+      "endorsements": [],
+      "quote": "Ebenezer is incredibly professional, on time and responsive. He produces quality work and is clearly committed to his clients."
+    },
+    {
+      "rating": 5.0,
+      "job_title": "Set up dynamic content for klaviyo emails",
+      "dates": "Oct 22, 2025 - Oct 30, 2025",
+      "amount": "$10.00 Fixed price",
+      "endorsements": ["Collaborative"],
+      "quote": "Great working with Ebenezer!"
+    },
+    {
+      "rating": 5.0,
+      "job_title": "Email Automation Specialist for Klayvio Setup",
+      "dates": "Jun 9, 2025 - Jul 23, 2025",
+      "amount": "$600.00 Fixed price",
+      "endorsements": ["Collaborative", "Solution Oriented", "Clear Communicator", "Reliable"],
+      "quote": "Ebenezer was an outstanding contractor to work with. His breadth of knowledge in Klaviyo was incredibly impressive, and he brought a proactive, solutions-focused mindset to every task. Communication was instant A true pleasure to work with, and I'm very much looking forward to working with him again!"
+    },
+    {
+      "rating": 4.6,
+      "job_title": "Brevo Email Specialist - A player",
+      "dates": "Apr 8, 2025 - May 28, 2025",
+      "amount": "$600.00 Fixed price",
+      "endorsements": ["Collaborative", "Clear Communicator", "Accountable for Outcomes", "Reliable"],
+      "quote": "It was a real pleasure working with Ebenezer! Super responsive, always eager to help, and willing to go the extra mile to get things done. Communication was smooth throughout, and I really appreciated the positive attitude and dedication. Even when things got a bit tricky, he stayed committed and made sure everything moved forward. Great work ethic and a reliable partner to have on board. Thank you again!"
+    }
+  ],
+  "esps_and_capabilities": {
+    "esps_and_platforms": ["Klaviyo", "Omnisend", "Brevo", "Mailchimp", "Shopify"],
+    "flows": [
+      "Welcome",
+      "Abandoned Cart / Checkout",
+      "Browse Abandonment",
+      "Post-Purchase",
+      "Win-Back",
+      "Replenishment",
+      "Sunset / List Hygiene",
+      "Back-In-Stock",
+      "Price Drop",
+      "Upsell & Cross-Sell",
+      "VIP & Loyalty",
+      "Subscription Onboarding",
+      "Review Request",
+      "Pre-Launch & New Product Launch",
+      "Transactional (Order Confirmation, Shipping & Delivery Notifications)"
+    ],
+    "deliverability": [
+      "SPF, DKIM, and DMARC DNS setup",
+      "Sending domain & subdomain authentication",
+      "Domain warm-up",
+      "List hygiene & suppression list management",
+      "Inbox placement optimization"
+    ],
+    "segmentation": [
+      "Engagement-based segmentation",
+      "Purchase behavior & lifecycle stage segmentation",
+      "RFM segmentation (Recency, Frequency, Monetary)",
+      "CLV & predictive analytics segmentation"
+    ],
+    "design_and_conversion": [
+      "Figma-to-Klaviyo email flow & template design",
+      "PSD-to-Mailchimp & custom HTML responsive templates",
+      "Pop-ups and signup form optimization",
+      "Klaviyo SMS + Email omni-channel automation",
+      "A/B testing & revenue-per-recipient (RPR) optimization",
+      "Dynamic content blocks & product recommendations",
+      "Full ESP migration to Klaviyo"
+    ]
+  },
+  "core_workflow": [
+    "1. Audit your current Klaviyo and Shopify setup",
+    "2. Fix the highest-value flows first",
+    "3. Optimise campaigns against revenue per recipient"
+  ],
+  "default_cta_3_things": {
+    "verbatim": "Send me three things and I'll tell you what I'd fix first: your store URL, your current ESP (Klaviyo, Omnisend, etc.), and your biggest email challenge (revenue, flows or deliverability).",
+    "items": [
+      "Your store URL",
+      "Your current ESP (Klaviyo, Omnisend, etc.)",
+      "Your biggest email challenge (revenue, flows or deliverability)"
+    ]
+  }
+}

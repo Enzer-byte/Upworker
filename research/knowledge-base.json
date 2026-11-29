@@ -1,6 +1,6 @@
 {
-  "source": "upwork-profile-transcript.md",
-  "extracted_date": "2026-11-28",
+  "source": "upwork-profile-transcript.md + live Upwork MCP sync (2026-11-29)",
+  "extracted_date": "2026-11-29",
   "freelancer": {
     "name": "Ebenezer O.",
     "account_name": "Ebenezer Obey",
@@ -68,23 +68,66 @@
     },
     {
       "id": "shopify-klaviyo-0-to-23",
-      "title": "Email Automation Specialist for Klayvio Setup",
+      "title": "Attributed email revenue rose from 0% to 23% in 14 days",
+      "client": "Australian Beauty & Wellness Brand",
       "esp": "Klaviyo",
       "metrics": [
         "Attributed email revenue rose from 0% to 23% in 14 days"
       ],
+      "actions": [
+        "Designed and implemented Welcome, Abandoned Cart, Post-Purchase, and Winback automations",
+        "Optimized sign-up forms and segmented lists to boost engagement"
+      ],
       "dates": "Jun 9, 2025 - Jul 23, 2025",
-      "contract_amount": "$600.00 Fixed price"
+      "contract_amount": "$600.00 Fixed price",
+      "portfolio_url": "https://www.upwork.com/freelancers/~01b82599b66fdbf708?p=1948565597141172224"
+    },
+    {
+      "id": "australian-beauty-40-pct",
+      "title": "40% Increase in Attributed Email Revenue for This Beauty Shopify Brand",
+      "client": "Australian Beauty eCom Brand",
+      "esp": "Klaviyo",
+      "metrics": [
+        "40% increase in attributed email revenue"
+      ],
+      "actions": [
+        "Managed Klaviyo email marketing flows and engaging campaign copy",
+        "Optimized sign-up forms and segmented lists"
+      ],
+      "portfolio_url": "https://www.upwork.com/freelancers/~01b82599b66fdbf708?p=1998246242173841408"
     },
     {
       "id": "brevo-music-brand-14k",
-      "title": "Brevo Email Specialist - A player",
+      "title": "(Added extra $14k) Brevo Email Marketing Automation for a Music Brand",
+      "client": "Music Brand",
       "esp": "Brevo",
       "metrics": [
-        "Added extra $14k (Brevo Email Marketing Automation for a Music Brand)"
+        "Added extra $14k (Brevo Email Marketing Automation for a Music Brand)",
+        "16+ custom email templates tailored for fan engagement and promotion"
       ],
       "dates": "Apr 8, 2025 - May 28, 2025",
-      "contract_amount": "$600.00 Fixed price"
+      "contract_amount": "$600.00 Fixed price",
+      "portfolio_url": "https://www.upwork.com/freelancers/~01b82599b66fdbf708?p=1946380826773430272"
+    },
+    {
+      "id": "record-breaking-sales-days",
+      "title": "Multiple Record-Breaking Sales Days recorded",
+      "client": "Beauty & Wellness Shopify Brand",
+      "esp": "Klaviyo",
+      "metrics": [
+        "Multiple record-breaking sales days recorded via Klaviyo email marketing"
+      ],
+      "portfolio_url": "https://www.upwork.com/freelancers/~01b82599b66fdbf708?p=1998395735409008640"
+    },
+    {
+      "id": "illumin8-b2b-launch",
+      "title": "Email Marketing Campaign Template Design for New Product Launch",
+      "client": "Illumin8 Blinds and Curtains",
+      "esp": "Email Marketing",
+      "metrics": [
+        "B2B product launch email campaign template design"
+      ],
+      "portfolio_url": "https://www.upwork.com/freelancers/~01b82599b66fdbf708?p=1960350362094419968"
     },
     {
       "id": "dtc-breadth-20-plus",
@@ -118,7 +161,7 @@
       "dates": "June 2025 - Present",
       "scope": [
         "Klaviyo account management and flow optimization",
-        "Automated flow setup (welcome, abandoned cart/checkout, browse abandonment, post-purchase)",
+        "Automated flow setup (welcome, abandoned cart/checkout, browse abandonment, post-purchase, win-back, sunset)",
         "Promotional and Value campaign setup & scheduling",
         "Customer segmentation for targeted messaging",
         "Deliverability best practices and list hygiene support",
@@ -145,6 +188,51 @@
         "Klaviyo email build and campaign setup",
         "Email design optimized for mobile and desktop",
         "Brand consistency and deliverability best practices"
+      ]
+    },
+    {
+      "brand": "Earth Design Landscaping",
+      "vertical": "Landscaping / eCommerce",
+      "stack": ["Shopify", "Klaviyo"],
+      "dates": "July 2025 - Present (Active Contract)",
+      "scope": [
+        "Urgent email flow troubleshooting and Klaviyo + Shopify integration fixes"
+      ]
+    },
+    {
+      "brand": "Wleed Haq (Shopify Store)",
+      "vertical": "Shopify DTC",
+      "stack": ["Shopify", "Alia Pop Up"],
+      "dates": "June 2026 - Present (Active Contract)",
+      "scope": [
+        "Alia Pop Up setup for Shopify store to maximize email sign-up rate"
+      ]
+    },
+    {
+      "brand": "WDG EDGE LLC",
+      "vertical": "Digital / eCommerce",
+      "stack": ["Brevo"],
+      "dates": "June 2025 - Present (Active Contract)",
+      "scope": [
+        "EN Brevo workflow and email template build"
+      ]
+    },
+    {
+      "brand": "Studio Neptune",
+      "vertical": "DTC Brand",
+      "stack": ["Klaviyo"],
+      "dates": "October 2025 - Present (Active Contract)",
+      "scope": [
+        "Ongoing Klaviyo strategy"
+      ]
+    },
+    {
+      "brand": "RetentionUp",
+      "vertical": "Klaviyo Retention Agency (Technical Production)",
+      "stack": ["Klaviyo"],
+      "dates": "November 2026",
+      "scope": [
+        "Cascading 10-bestseller priority Trigger Split architecture with Universal Content Show/Hide logic"
       ]
     },
     {
@@ -230,7 +318,7 @@
     }
   ],
   "esps_and_capabilities": {
-    "esps_and_platforms": ["Klaviyo", "Omnisend", "Brevo", "Mailchimp", "Shopify"],
+    "esps_and_platforms": ["Klaviyo", "Omnisend", "Brevo", "Mailchimp", "ActiveCampaign", "Shopify"],
     "flows": [
       "Welcome",
       "Abandoned Cart / Checkout",
@@ -264,10 +352,10 @@
     "design_and_conversion": [
       "Figma-to-Klaviyo email flow & template design",
       "PSD-to-Mailchimp & custom HTML responsive templates",
-      "Pop-ups and signup form optimization",
+      "Pop-ups, Alia Pop Up & signup form optimization",
       "Klaviyo SMS + Email omni-channel automation",
       "A/B testing & revenue-per-recipient (RPR) optimization",
-      "Dynamic content blocks & product recommendations",
+      "Dynamic content blocks, Universal Content Show/Hide logic & product recommendations",
       "Full ESP migration to Klaviyo"
     ]
   },

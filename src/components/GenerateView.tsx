@@ -15,6 +15,8 @@ import {
   SendIcon,
   ShieldCheckIcon,
   SparklesIcon,
+  VideoIcon,
+  ZapIcon,
 } from "@/components/Icons";
 
 const SAMPLE_JOB_TEXT = `Looking for an experienced Klaviyo & Shopify Email Marketing Specialist to overhaul our DTC skincare retention flows.
@@ -39,6 +41,12 @@ const PIPELINE_STAGES = [
   { id: 4, label: "Anti-Slop Gate", detail: "Rhythm & ban-list lint" },
 ];
 
+export interface OutcomeUpdateInput {
+  outcomeStatus: OutcomeStatus;
+  connectsSpent?: number | null;
+  isBoosted?: boolean;
+}
+
 interface GenerateViewProps {
   proposal: ProposalRecord | null;
   isGenerating: boolean;
@@ -52,7 +60,7 @@ interface GenerateViewProps {
   onRefine: (mode: RefinementMode) => Promise<void>;
   onSelectAngle: (index: number) => void;
   onEditBody: (angleIndex: number, nextBody: string) => void;
-  onUpdateOutcome: (id: string, status: OutcomeStatus) => Promise<void>;
+  onUpdateOutcome: (id: string, update: OutcomeUpdateInput) => Promise<void>;
 }
 
 const VERDICT_STYLES: Record<
@@ -106,12 +114,32 @@ export function GenerateView({
   const [screeningQuestions, setScreeningQuestions] = useState("");
   const [showOptionalInputs, setShowOptionalInputs] = useState(false);
   const [showScreeningAnswers, setShowScreeningAnswers] = useState(true);
+  const [showLoomScript, setShowLoomScript] = useState(false);
+  const [connectsInput, setConnectsInput] = useState<string>("");
+  const [isBoosted, setIsBoosted] = useState<boolean>(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [markingSent, setMarkingSent] = useState(false);
   const [activePipelineStep, setActivePipelineStep] = useState(0);
 
   const activeAngle =
     proposal?.angles[proposal.activeAngleIndex] ?? proposal?.angles[0] ?? null;
+
+  // Sync Loom default, Connects, and Boosted when switching active proposal
+  useEffect(() => {
+    if (!proposal) {
+      setShowLoomScript(false);
+      setConnectsInput("");
+      setIsBoosted(false);
+      return;
+    }
+    setShowLoomScript(Boolean(proposal.analysis.loomRequested));
+    setConnectsInput(
+      proposal.connectsSpent !== null && proposal.connectsSpent !== undefined
+        ? String(proposal.connectsSpent)
+        : ""
+    );
+    setIsBoosted(Boolean(proposal.isBoosted));
+  }, [proposal?.id, proposal?.analysis.loomRequested, proposal?.connectsSpent, proposal?.isBoosted]);
 
   // Cycle 4-stage pipeline stepper while generating
   useEffect(() => {
@@ -143,15 +171,27 @@ export function GenerateView({
     }, 1800);
   }, []);
 
+  const parsedConnectsSpent = useMemo(() => {
+    const trimmed = connectsInput.trim();
+    if (!trimmed) return 16;
+    const n = Number(trimmed);
+    if (!Number.isFinite(n) || n < 0) return 16;
+    return Math.floor(n);
+  }, [connectsInput]);
+
   const handleMarkSent = useCallback(async () => {
     if (!proposal || markingSent || proposal.outcomeStatus === "sent") return;
     setMarkingSent(true);
     try {
-      await onUpdateOutcome(proposal.id, "sent");
+      await onUpdateOutcome(proposal.id, {
+        outcomeStatus: "sent",
+        connectsSpent: parsedConnectsSpent,
+        isBoosted,
+      });
     } finally {
       setMarkingSent(false);
     }
-  }, [proposal, markingSent, onUpdateOutcome]);
+  }, [proposal, markingSent, onUpdateOutcome, parsedConnectsSpent, isBoosted]);
 
   // Safe keyboard shortcuts: Cmd/Ctrl+Shift+C (copy proposal) and Cmd/Ctrl+S (mark sent)
   useEffect(() => {
@@ -609,32 +649,55 @@ export function GenerateView({
             {/* Proposal Studio: 3-Angle Tabs, Mobile Feed Preview, Rhythm Chart, Editor */}
             {activeAngle && (
               <div className="rounded-xl border border-white/[0.08] bg-[#111114]">
-                {/* 3-Angle Segmented Tabs */}
+                {/* 3-Angle Segmented Tabs + 60s Loom Script Toggle */}
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] px-3 py-2.5 sm:px-4">
-                  <div
-                    role="tablist"
-                    aria-label="Proposal Angles"
-                    className="flex flex-wrap gap-1 rounded-lg border border-white/[0.08] bg-[#09090B] p-1"
-                  >
-                    {proposal.angles.map((angle, idx) => {
-                      const isSelected = idx === proposal.activeAngleIndex;
-                      return (
-                        <button
-                          key={angle.id}
-                          role="tab"
-                          type="button"
-                          aria-selected={isSelected}
-                          onClick={() => onSelectAngle(idx)}
-                          className={`min-h-[34px] rounded-md px-3 py-1 text-xs font-semibold transition-colors ${
-                            isSelected
-                              ? "bg-[#18181B] text-[#F4F4F5] ring-1 ring-white/[0.12]"
-                              : "text-[#A1A1AA] hover:text-[#F4F4F5]"
-                          }`}
-                        >
-                          {angle.label}
-                        </button>
-                      );
-                    })}
+                  <div className="flex flex-wrap items-center gap-2">
+                    <div
+                      role="tablist"
+                      aria-label="Proposal Angles"
+                      className="flex flex-wrap gap-1 rounded-lg border border-white/[0.08] bg-[#09090B] p-1"
+                    >
+                      {proposal.angles.map((angle, idx) => {
+                        const isSelected = idx === proposal.activeAngleIndex;
+                        return (
+                          <button
+                            key={angle.id}
+                            role="tab"
+                            type="button"
+                            aria-selected={isSelected}
+                            onClick={() => onSelectAngle(idx)}
+                            className={`min-h-[34px] rounded-md px-3 py-1 text-xs font-semibold transition-colors ${
+                              isSelected
+                                ? "bg-[#18181B] text-[#F4F4F5] ring-1 ring-white/[0.12]"
+                                : "text-[#A1A1AA] hover:text-[#F4F4F5]"
+                            }`}
+                          >
+                            {angle.label}
+                          </button>
+                        );
+                      })}
+                    </div>
+
+                    <button
+                      type="button"
+                      aria-expanded={showLoomScript}
+                      onClick={() => setShowLoomScript((v) => !v)}
+                      className={`inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-semibold transition-colors ${
+                        showLoomScript
+                          ? "border-[#10B981]/40 bg-[#10B981]/15 text-[#10B981]"
+                          : proposal.analysis.loomRequested
+                            ? "border-[#F59E0B]/40 bg-[#F59E0B]/10 text-[#F59E0B] hover:border-[#F59E0B]/60"
+                            : "border-white/[0.08] bg-[#09090B] text-[#A1A1AA] hover:border-white/[0.16] hover:text-[#F4F4F5]"
+                      }`}
+                    >
+                      <VideoIcon className="h-3.5 w-3.5 shrink-0" />
+                      <span>60s Loom Script</span>
+                      {proposal.analysis.loomRequested && (
+                        <span className="rounded border border-[#F59E0B]/40 bg-[#F59E0B]/20 px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase text-[#F59E0B]">
+                          Loom Requested
+                        </span>
+                      )}
+                    </button>
                   </div>
 
                   <span className="font-mono text-[11px] text-[#71717A]">
@@ -643,6 +706,78 @@ export function GenerateView({
                       : "Technical Voice"}
                   </span>
                 </div>
+
+                {/* 60s Loom Script Panel */}
+                {showLoomScript && proposal.loomScript && (
+                  <div className="border-b border-white/[0.08] bg-[#09090B]/90 p-3.5 sm:p-4">
+                    <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <VideoIcon className="h-4 w-4 text-[#10B981]" />
+                        <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[#F4F4F5]">
+                          60s Loom Script
+                        </span>
+                        <span className="rounded bg-[#18181B] px-1.5 py-0.5 font-mono text-[10px] text-[#A1A1AA] tabular-nums">
+                          ~{proposal.loomScript.estimatedSeconds || 60}s
+                        </span>
+                        {proposal.analysis.loomRequested && (
+                          <span className="rounded border border-[#10B981]/35 bg-[#10B981]/15 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#10B981]">
+                            Loom Requested
+                          </span>
+                        )}
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const formatted = [
+                            `[0-10s Hook]\n${proposal.loomScript.hook}`,
+                            `[10-30s Leak]\n${proposal.loomScript.leak}`,
+                            `[30-45s Proof]\n${proposal.loomScript.proof}`,
+                            `[45-60s CTA]\n${proposal.loomScript.cta}`,
+                          ].join("\n\n");
+                          void handleCopy(formatted, `loom-${proposal.id}`);
+                        }}
+                        className="inline-flex min-h-[32px] items-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#18181B] px-2.5 py-1 text-xs font-semibold text-[#F4F4F5] transition-colors hover:border-[#10B981]/50"
+                      >
+                        {copiedId === `loom-${proposal.id}` ? (
+                          <>
+                            <CheckIcon className="h-3.5 w-3.5 text-[#10B981]" />
+                            <span>Copied</span>
+                          </>
+                        ) : (
+                          <>
+                            <CopyIcon className="h-3.5 w-3.5 text-[#10B981]" />
+                            <span>Copy Loom Script</span>
+                          </>
+                        )}
+                      </button>
+                    </div>
+
+                    <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                      {(
+                        [
+                          ["0–10s Hook", proposal.loomScript.hook, "text-[#10B981]"],
+                          ["10–30s Leak", proposal.loomScript.leak, "text-[#F59E0B]"],
+                          ["30–45s Proof", proposal.loomScript.proof, "text-[#10B981]"],
+                          ["45–60s CTA", proposal.loomScript.cta, "text-[#F4F4F5]"],
+                        ] as const
+                      ).map(([beatLabel, beatText, accentClass]) => (
+                        <div
+                          key={beatLabel}
+                          className="rounded-lg border border-white/[0.08] bg-[#111114] p-3"
+                        >
+                          <div
+                            className={`font-mono text-[11px] font-semibold uppercase tracking-wider ${accentClass}`}
+                          >
+                            {beatLabel}
+                          </div>
+                          <p className="mt-1 text-xs leading-relaxed text-[#F4F4F5]">
+                            {beatText}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
 
                 {/* 2-Line Mobile Preview Simulator */}
                 <div className="border-b border-white/[0.08] bg-[#09090B]/70 px-4 py-3">
@@ -863,7 +998,7 @@ export function GenerateView({
 
             {/* Desktop Floating Refinement & Action Dock */}
             {activeAngle && (
-              <div className="sticky bottom-4 z-20 hidden items-center justify-between gap-3 rounded-xl border border-white/[0.12] bg-[#18181B]/95 px-3.5 py-2.5 shadow-2xl backdrop-blur-md md:flex">
+              <div className="sticky bottom-4 z-20 hidden flex-wrap items-center justify-between gap-2.5 rounded-xl border border-white/[0.12] bg-[#18181B]/95 px-3.5 py-2.5 shadow-2xl backdrop-blur-md md:flex">
                 <div className="flex flex-wrap items-center gap-1.5">
                   {(
                     [
@@ -884,7 +1019,7 @@ export function GenerateView({
                   ))}
                 </div>
 
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   <button
                     type="button"
                     onClick={() =>
@@ -907,6 +1042,41 @@ export function GenerateView({
                       </>
                     )}
                   </button>
+
+                  {/* Compact Connects & Boosted Controls */}
+                  <div className="flex items-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#111114] px-2 py-1">
+                    <label
+                      htmlFor="desktop-connects-input"
+                      className="font-mono text-[10px] font-medium text-[#71717A]"
+                    >
+                      Connects
+                    </label>
+                    <input
+                      id="desktop-connects-input"
+                      type="number"
+                      min={0}
+                      max={999}
+                      inputMode="numeric"
+                      value={connectsInput}
+                      onChange={(e) => setConnectsInput(e.target.value)}
+                      placeholder="16"
+                      aria-label="Connects spent"
+                      className="h-7 w-12 rounded border border-white/[0.08] bg-[#09090B] px-1.5 text-center font-mono text-xs text-[#F4F4F5] placeholder:text-[#71717A] tabular-nums focus:border-[#10B981]/60 focus:outline-none"
+                    />
+                    <button
+                      type="button"
+                      aria-pressed={isBoosted}
+                      onClick={() => setIsBoosted((v) => !v)}
+                      className={`inline-flex h-7 items-center gap-1 rounded border px-2 font-mono text-[11px] font-semibold transition-colors ${
+                        isBoosted
+                          ? "border-[#F59E0B]/45 bg-[#F59E0B]/15 text-[#F59E0B]"
+                          : "border-white/[0.08] bg-[#09090B] text-[#71717A] hover:text-[#F4F4F5]"
+                      }`}
+                    >
+                      <ZapIcon className="h-3 w-3" />
+                      Boosted
+                    </button>
+                  </div>
 
                   <button
                     type="button"
@@ -952,11 +1122,46 @@ export function GenerateView({
                   type="button"
                   disabled={isRefining}
                   onClick={() => onRefine(mode)}
-                  className="min-h-[36px] rounded-lg border border-white/[0.08] bg-[#18181B] px-2 py-1.5 text-xs font-medium text-[#F4F4F5] active:border-white/[0.16] disabled:opacity-45"
+                  className="min-h-[34px] rounded-lg border border-white/[0.08] bg-[#18181B] px-2 py-1 text-xs font-medium text-[#F4F4F5] active:border-white/[0.16] disabled:opacity-45"
                 >
                   {isRefining ? "..." : label}
                 </button>
               ))}
+            </div>
+            <div className="flex items-center justify-between gap-2 rounded-lg border border-white/[0.08] bg-[#09090B] px-2.5 py-1.5">
+              <div className="flex items-center gap-1.5">
+                <label
+                  htmlFor="mobile-connects-input"
+                  className="font-mono text-[11px] text-[#A1A1AA]"
+                >
+                  Connects
+                </label>
+                <input
+                  id="mobile-connects-input"
+                  type="number"
+                  min={0}
+                  max={999}
+                  inputMode="numeric"
+                  value={connectsInput}
+                  onChange={(e) => setConnectsInput(e.target.value)}
+                  placeholder="16"
+                  aria-label="Connects spent"
+                  className="h-7 w-14 rounded border border-white/[0.08] bg-[#18181B] px-1.5 text-center font-mono text-xs text-[#F4F4F5] placeholder:text-[#71717A] tabular-nums focus:border-[#10B981]/60 focus:outline-none"
+                />
+              </div>
+              <button
+                type="button"
+                aria-pressed={isBoosted}
+                onClick={() => setIsBoosted((v) => !v)}
+                className={`inline-flex h-7 items-center gap-1 rounded border px-2.5 font-mono text-[11px] font-semibold transition-colors ${
+                  isBoosted
+                    ? "border-[#F59E0B]/45 bg-[#F59E0B]/15 text-[#F59E0B]"
+                    : "border-white/[0.08] bg-[#18181B] text-[#A1A1AA]"
+                }`}
+              >
+                <ZapIcon className="h-3 w-3" />
+                Boosted
+              </button>
             </div>
             <div className="grid grid-cols-2 gap-2">
               <button
@@ -964,7 +1169,7 @@ export function GenerateView({
                 onClick={() =>
                   handleCopy(activeAngle.body, `mobile-body-${activeAngle.id}`)
                 }
-                className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg bg-[#10B981] px-3 py-2 text-sm font-semibold text-[#09090B] active:bg-[#34D399]"
+                className="flex min-h-[42px] items-center justify-center gap-1.5 rounded-lg bg-[#10B981] px-3 py-2 text-sm font-semibold text-[#09090B] active:bg-[#34D399]"
               >
                 {copiedId === `mobile-body-${activeAngle.id}` ? (
                   <>
@@ -982,7 +1187,7 @@ export function GenerateView({
                 type="button"
                 disabled={markingSent || proposal.outcomeStatus === "sent"}
                 onClick={handleMarkSent}
-                className={`flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg border px-3 py-2 text-sm font-semibold ${
+                className={`flex min-h-[42px] items-center justify-center gap-1.5 rounded-lg border px-3 py-2 text-sm font-semibold ${
                   proposal.outcomeStatus === "sent"
                     ? "border-[#10B981]/35 bg-[#10B981]/15 text-[#10B981]"
                     : "border-white/[0.08] bg-[#18181B] text-[#F4F4F5]"

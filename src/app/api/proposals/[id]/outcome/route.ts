@@ -13,6 +13,8 @@ const OutcomePatchSchema = z.object({
   ]),
   outcomeNotes: z.string().max(2000).nullable().optional(),
   activeAngleIndex: z.number().int().min(0).max(2).optional(),
+  connectsSpent: z.number().int().min(0).max(500).nullable().optional(),
+  isBoosted: z.boolean().optional(),
 });
 
 interface RouteContext {
@@ -33,6 +35,8 @@ export async function PATCH(
       parsed.outcomeStatus,
       parsed.outcomeNotes,
       parsed.activeAngleIndex,
+      parsed.connectsSpent,
+      parsed.isBoosted,
     );
 
     if (!updated) {

@@ -5,17 +5,20 @@ import Link from "next/link";
 import type {
   KnowledgeBase,
   LintReport,
-  OutcomeStatus,
   ProposalAngle,
   ProposalRecord,
   RefinementMode,
 } from "@/lib/types";
-import { GenerateView } from "@/components/GenerateView";
+import {
+  GenerateView,
+  type OutcomeUpdateInput,
+} from "@/components/GenerateView";
+import { ReplyAssistantView } from "@/components/ReplyAssistantView";
 import { TrackerView } from "@/components/TrackerView";
 import { ProofVaultView } from "@/components/ProofVaultView";
 import { ShieldCheckIcon } from "@/components/Icons";
 
-type ActiveTab = "generate" | "tracker" | "vault";
+type ActiveTab = "generate" | "reply" | "tracker" | "vault";
 
 const LOCAL_STORAGE_KEY = "upwoker_demo_proposals_v1";
 
@@ -318,12 +321,27 @@ export function ProposalWorkspace() {
     );
   };
 
-  const handleUpdateOutcome = async (id: string, status: OutcomeStatus) => {
+  const handleUpdateOutcome = async (id: string, update: OutcomeUpdateInput) => {
     const target = proposals.find((p) => p.id === id);
+    const nextConnects =
+      update.connectsSpent !== undefined
+        ? update.connectsSpent
+        : (target?.connectsSpent ?? null);
+    const nextBoosted =
+      update.isBoosted !== undefined
+        ? update.isBoosted
+        : (target?.isBoosted ?? false);
+
     persistProposals((prev) =>
       prev.map((p) =>
         p.id === id
-          ? { ...p, outcomeStatus: status, updatedAt: new Date().toISOString() }
+          ? {
+              ...p,
+              outcomeStatus: update.outcomeStatus,
+              connectsSpent: nextConnects,
+              isBoosted: nextBoosted,
+              updatedAt: new Date().toISOString(),
+            }
           : p
       )
     );
@@ -332,8 +350,10 @@ export function ProposalWorkspace() {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          outcomeStatus: status,
+          outcomeStatus: update.outcomeStatus,
           activeAngleIndex: target?.activeAngleIndex,
+          connectsSpent: nextConnects,
+          isBoosted: nextBoosted,
         }),
       });
     } catch {
@@ -385,6 +405,7 @@ export function ProposalWorkspace() {
                 {(
                   [
                     ["generate", "Studio"],
+                    ["reply", "Reply"],
                     ["tracker", "Tracker"],
                     ["vault", "Proof Vault"],
                   ] as Array<[ActiveTab, string]>
@@ -433,11 +454,12 @@ export function ProposalWorkspace() {
           {/* Mobile Segmented Switcher */}
           <nav
             aria-label="Workspace Sections Mobile"
-            className="mt-2.5 grid grid-cols-3 gap-1 rounded-lg border border-white/[0.08] bg-[#111114] p-1 md:hidden"
+            className="mt-2.5 grid grid-cols-4 gap-1 rounded-lg border border-white/[0.08] bg-[#111114] p-1 md:hidden"
           >
             {(
               [
                 ["generate", "Studio"],
+                ["reply", "Reply"],
                 ["tracker", `Tracker (${proposals.length})`],
                 ["vault", "Proof Vault"],
               ] as Array<[ActiveTab, string]>
@@ -448,7 +470,7 @@ export function ProposalWorkspace() {
                   key={tab}
                   type="button"
                   onClick={() => setActiveTab(tab)}
-                  className={`min-h-[36px] rounded-md px-2 py-1 text-xs font-semibold transition-colors ${
+                  className={`min-h-[36px] truncate rounded-md px-1.5 py-1 text-[11px] font-semibold transition-colors ${
                     isActive
                       ? "bg-[#18181B] text-[#F4F4F5] ring-1 ring-white/[0.12]"
                       : "text-[#A1A1AA] hover:text-[#F4F4F5]"
@@ -465,7 +487,7 @@ export function ProposalWorkspace() {
       {/* Main Content */}
       <main
         className={`mx-auto max-w-[1440px] px-3.5 pt-4 sm:px-6 sm:pt-6 ${
-          showMobileStickyBar ? "pb-36 md:pb-12" : "pb-12"
+          showMobileStickyBar ? "pb-44 md:pb-12" : "pb-12"
         }`}
       >
         {activeTab === "generate" && (
@@ -481,6 +503,8 @@ export function ProposalWorkspace() {
             onUpdateOutcome={handleUpdateOutcome}
           />
         )}
+
+        {activeTab === "reply" && <ReplyAssistantView />}
 
         {activeTab === "tracker" && (
           <TrackerView

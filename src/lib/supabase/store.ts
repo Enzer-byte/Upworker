@@ -3,6 +3,7 @@ import { createSupabaseServerClient, isSupabaseConfigured } from "@/lib/supabase
 import type {
   JobAnalysis,
   LintReport,
+  LoomScript,
   OutcomeStatus,
   ProofMatch,
   ProposalAngle,
@@ -20,13 +21,24 @@ interface ProposalRow {
   job_analysis: JobAnalysis;
   proof_matches: ProofMatch[];
   angles: ProposalAngle[];
+  loom_script: LoomScript | null;
   active_angle_index: number;
   outcome_status: OutcomeStatus;
   outcome_notes: string | null;
+  connects_spent: number | null;
+  is_boosted: boolean;
   is_demo_mode: boolean;
   created_at: string;
   updated_at: string;
 }
+
+const DEFAULT_LOOM_SCRIPT: LoomScript = {
+  hook: "",
+  leak: "",
+  proof: "",
+  cta: "",
+  estimatedSeconds: 60,
+};
 
 interface DemoStoreState {
   proposals: Map<string, ProposalRecord>;
@@ -66,9 +78,15 @@ function mapRowToRecord(row: ProposalRow): ProposalRecord {
     analysis: row.job_analysis,
     proofMatches: row.proof_matches,
     angles: row.angles,
+    loomScript:
+      row.loom_script && typeof row.loom_script.hook === "string"
+        ? row.loom_script
+        : DEFAULT_LOOM_SCRIPT,
     activeAngleIndex: row.active_angle_index,
     outcomeStatus: row.outcome_status,
     outcomeNotes: row.outcome_notes,
+    connectsSpent: row.connects_spent ?? null,
+    isBoosted: row.is_boosted ?? false,
     isDemoMode: row.is_demo_mode,
     createdAt: row.created_at,
     updatedAt: row.updated_at,
@@ -156,9 +174,12 @@ export async function createProposal(
       analysis: payload.analysis,
       proofMatches: payload.proofMatches,
       angles: payload.angles,
+      loomScript: payload.loomScript,
       activeAngleIndex: payload.activeAngleIndex,
       outcomeStatus: payload.outcomeStatus ?? "draft",
       outcomeNotes: payload.outcomeNotes ?? null,
+      connectsSpent: payload.connectsSpent ?? null,
+      isBoosted: payload.isBoosted ?? false,
       isDemoMode: payload.isDemoMode,
       createdAt: now,
       updatedAt: now,
@@ -178,9 +199,12 @@ export async function createProposal(
       job_analysis: payload.analysis,
       proof_matches: payload.proofMatches,
       angles: payload.angles,
+      loom_script: payload.loomScript,
       active_angle_index: payload.activeAngleIndex,
       outcome_status: payload.outcomeStatus ?? "draft",
       outcome_notes: payload.outcomeNotes ?? null,
+      connects_spent: payload.connectsSpent ?? null,
+      is_boosted: payload.isBoosted ?? false,
       is_demo_mode: payload.isDemoMode,
     })
     .select("*")
@@ -198,6 +222,8 @@ export async function updateProposalOutcome(
   outcomeStatus: OutcomeStatus,
   outcomeNotes?: string | null,
   activeAngleIndex?: number,
+  connectsSpent?: number | null,
+  isBoosted?: boolean,
 ): Promise<ProposalRecord | null> {
   const ctx = await getAuthenticatedContext();
   const now = new Date().toISOString();
@@ -214,6 +240,8 @@ export async function updateProposalOutcome(
       outcomeNotes: outcomeNotes !== undefined ? outcomeNotes : existing.outcomeNotes,
       activeAngleIndex:
         activeAngleIndex !== undefined ? activeAngleIndex : existing.activeAngleIndex,
+      connectsSpent: connectsSpent !== undefined ? connectsSpent : existing.connectsSpent,
+      isBoosted: isBoosted !== undefined ? isBoosted : existing.isBoosted,
       updatedAt: now,
     };
     store.proposals.set(id, updated);
@@ -228,6 +256,12 @@ export async function updateProposalOutcome(
   }
   if (activeAngleIndex !== undefined) {
     updateFields.active_angle_index = activeAngleIndex;
+  }
+  if (connectsSpent !== undefined) {
+    updateFields.connects_spent = connectsSpent;
+  }
+  if (isBoosted !== undefined) {
+    updateFields.is_boosted = isBoosted;
   }
 
   const { data, error } = await ctx.supabase

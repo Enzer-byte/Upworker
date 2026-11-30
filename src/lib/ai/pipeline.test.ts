@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import {
   analyzeJobDeterministic,
+  generateClientReply,
   generateProposalPipeline,
   matchProofPoints,
   refineProposalAngle,
@@ -109,5 +110,70 @@ describe("Gemini & Demo Pipeline", () => {
       expect(refined.lint.lockedFactsPreserved).toBe(lockedFacts.length);
       expect(refined.lint.passed).toBe(true);
     }
+  });
+
+  it("detects loomRequested keywords and generates a grounded 60s loomScript", async () => {
+    const withLoom = await generateProposalPipeline({
+      rawJobText:
+        "Shopify DTC beauty brand seeking a Klaviyo specialist. Please include a short Loom walkthrough of how you would audit our flows.",
+    });
+
+    expect(withLoom.analysis.loomRequested).toBe(true);
+    expect(withLoom.loomScript.estimatedSeconds).toBe(60);
+    expect(withLoom.loomScript.hook.length).toBeGreaterThan(10);
+    expect(withLoom.loomScript.leak.length).toBeGreaterThan(10);
+    expect(withLoom.loomScript.proof).toContain("$92K+");
+    expect(withLoom.loomScript.cta.length).toBeGreaterThan(10);
+    expect(withLoom.connectsSpent).toBeNull();
+    expect(withLoom.isBoosted).toBe(false);
+
+    const withoutLoom = analyzeJobDeterministic(
+      "Need a Klaviyo specialist to rebuild our Welcome and Abandoned Cart flows for Shopify.",
+    );
+    expect(withoutLoom.loomRequested).toBe(false);
+
+    const withScreenShare = analyzeJobDeterministic(
+      "Please send a quick screen share or video showing your Klaviyo audit process.",
+    );
+    expect(withScreenShare.loomRequested).toBe(true);
+  });
+
+  it("generates lint-passing client replies in demo mode across all 3 tones", async () => {
+    const technicalReply = await generateClientReply({
+      clientMessage:
+        "How do you handle dynamic cart-value branching in Klaviyo without duplicating templates, and what about our SPF/DKIM/DMARC setup?",
+      jobContext: "Shopify DTC beauty store on Klaviyo.",
+      tone: "technical_deep_dive",
+    });
+
+    expect(technicalReply.isDemoMode).toBe(true);
+    expect(technicalReply.tone).toBe("technical_deep_dive");
+    expect(technicalReply.matchedProof.length).toBeGreaterThan(0);
+    expect(technicalReply.lint.passed).toBe(true);
+    expect(technicalReply.body).toMatch(/SPF|DKIM|DMARC|Trigger Splits|Universal Content/i);
+
+    const executiveReply = await generateClientReply({
+      clientMessage: "Thanks for applying. When can you start and what is your week-one plan?",
+      jobContext: "Shopify Klaviyo retention rebuild.",
+      tone: "concise_executive",
+    });
+
+    expect(executiveReply.isDemoMode).toBe(true);
+    expect(executiveReply.tone).toBe("concise_executive");
+    expect(executiveReply.lint.passed).toBe(true);
+    expect(executiveReply.body.length).toBeGreaterThan(40);
+
+    const auditReply = await generateClientReply({
+      clientMessage: "We are seeing lower open rates on our campaigns. Can you outline next steps?",
+      jobContext: "Klaviyo deliverability and flow audit.",
+      tone: "audit_followup",
+    });
+
+    expect(auditReply.isDemoMode).toBe(true);
+    expect(auditReply.tone).toBe("audit_followup");
+    expect(auditReply.lint.passed).toBe(true);
+    expect(auditReply.body).toContain("1.");
+    expect(auditReply.body).toContain("2.");
+    expect(auditReply.body).toContain("3.");
   });
 });

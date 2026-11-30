@@ -36,11 +36,14 @@ create table if not exists public.proposals (
   job_analysis jsonb not null,
   proof_matches jsonb not null default '[]'::jsonb,
   angles jsonb not null default '[]'::jsonb,
+  loom_script jsonb not null default '{}'::jsonb,
   active_angle_index integer not null default 0 check (active_angle_index >= 0 and active_angle_index <= 2),
   outcome_status text not null default 'draft' check (
     outcome_status in ('draft', 'sent', 'viewed', 'interview', 'hired', 'archived')
   ),
   outcome_notes text,
+  connects_spent integer check (connects_spent is null or connects_spent >= 0),
+  is_boosted boolean not null default false,
   is_demo_mode boolean not null default false,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()

@@ -1,19 +1,31 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import type { OutcomeStatus, ProposalRecord } from "@/lib/types";
+import type { OutcomeStatus, ProposalAngle, ProposalRecord } from "@/lib/types";
+import type { OutcomeUpdateInput } from "@/components/GenerateView";
 import {
   ExternalLinkIcon,
   FileTextIcon,
   SearchIcon,
+  ZapIcon,
 } from "@/components/Icons";
 
 interface TrackerViewProps {
   proposals: ProposalRecord[];
   isLoading: boolean;
-  onUpdateOutcome: (id: string, status: OutcomeStatus) => Promise<void>;
+  onUpdateOutcome: (id: string, update: OutcomeUpdateInput) => Promise<void>;
   onOpenProposal: (proposal: ProposalRecord) => void;
 }
+
+const ANGLE_LABELS: Array<ProposalAngle["label"]> = [
+  "Diagnosis-First",
+  "Proof-Led",
+  "Audit / Loom Hook",
+];
+
+const SENT_STATUSES: OutcomeStatus[] = ["sent", "viewed", "interview", "hired"];
+const REPLY_STATUSES: OutcomeStatus[] = ["viewed", "interview", "hired"];
+const INTERVIEW_STATUSES: OutcomeStatus[] = ["interview", "hired"];
 
 const OUTCOME_OPTIONS: Array<{
   value: OutcomeStatus;
@@ -52,6 +64,11 @@ const OUTCOME_OPTIONS: Array<{
   },
 ];
 
+function formatRate(numerator: number, denominator: number): string {
+  if (denominator === 0) return "—";
+  return `${Math.round((numerator / denominator) * 100)}%`;
+}
+
 export function TrackerView({
   proposals,
   isLoading,
@@ -61,20 +78,73 @@ export function TrackerView({
   const [statusFilter, setStatusFilter] = useState<OutcomeStatus | "all">("all");
   const [query, setQuery] = useState("");
   const [updatingId, setUpdatingId] = useState<string | null>(null);
+  const [connectsDrafts, setConnectsDrafts] = useState<Record<string, string>>({});
 
   const stats = useMemo(() => {
     const total = proposals.length;
     const sent = proposals.filter((p) =>
-      ["sent", "viewed", "interview", "hired"].includes(p.outcomeStatus)
+      SENT_STATUSES.includes(p.outcomeStatus)
     ).length;
     const viewed = proposals.filter((p) =>
-      ["viewed", "interview", "hired"].includes(p.outcomeStatus)
+      REPLY_STATUSES.includes(p.outcomeStatus)
     ).length;
     const interviews = proposals.filter((p) =>
-      ["interview", "hired"].includes(p.outcomeStatus)
+      INTERVIEW_STATUSES.includes(p.outcomeStatus)
     ).length;
     const hired = proposals.filter((p) => p.outcomeStatus === "hired").length;
-    return { total, sent, viewed, interviews, hired };
+
+    const totalConnectsSpent = proposals.reduce(
+      (sum, p) => sum + (p.connectsSpent ?? 0),
+      0
+    );
+    const avgConnectsPerReply =
+      viewed > 0 ? (totalConnectsSpent / viewed).toFixed(1) : "—";
+
+    const sentProposals = proposals.filter((p) =>
+      SENT_STATUSES.includes(p.outcomeStatus)
+    );
+    const boostedSent = sentProposals.filter((p) => p.isBoosted);
+    const boostedReplies = boostedSent.filter((p) =>
+      REPLY_STATUSES.includes(p.outcomeStatus)
+    );
+    const organicSent = sentProposals.filter((p) => !p.isBoosted);
+    const organicReplies = organicSent.filter((p) =>
+      REPLY_STATUSES.includes(p.outcomeStatus)
+    );
+
+    const angleBreakdown = ANGLE_LABELS.map((label) => {
+      const matching = sentProposals.filter((p) => {
+        const active = p.angles[p.activeAngleIndex] ?? p.angles[0];
+        return active?.label === label;
+      });
+      const replies = matching.filter((p) =>
+        REPLY_STATUSES.includes(p.outcomeStatus)
+      ).length;
+      const angleInterviews = matching.filter((p) =>
+        INTERVIEW_STATUSES.includes(p.outcomeStatus)
+      ).length;
+      return {
+        label,
+        sent: matching.length,
+        replies,
+        interviews: angleInterviews,
+      };
+    });
+
+    return {
+      total,
+      sent,
+      viewed,
+      interviews,
+      hired,
+      totalConnectsSpent,
+      avgConnectsPerReply,
+      boostedSentCount: boostedSent.length,
+      boostedReplyCount: boostedReplies.length,
+      organicSentCount: organicSent.length,
+      organicReplyCount: organicReplies.length,
+      angleBreakdown,
+    };
   }, [proposals]);
 
   const filtered = useMemo(() => {
@@ -95,12 +165,56 @@ export function TrackerView({
     });
   }, [proposals, statusFilter, query]);
 
-  const handleStatusClick = async (id: string, status: OutcomeStatus) => {
-    setUpdatingId(id);
+  const handleStatusClick = async (
+    item: ProposalRecord,
+    status: OutcomeStatus
+  ) => {
+    setUpdatingId(item.id);
     try {
-      await onUpdateOutcome(id, status);
+      await onUpdateOutcome(item.id, {
+        outcomeStatus: status,
+        connectsSpent: item.connectsSpent,
+        isBoosted: item.isBoosted,
+      });
     } finally {
-      setUpdatingId((prev) => (prev === id ? null : prev));
+      setUpdatingId((prev) => (prev === item.id ? null : prev));
+    }
+  };
+
+  const handleToggleBoosted = async (item: ProposalRecord) => {
+    setUpdatingId(item.id);
+    try {
+      await onUpdateOutcome(item.id, {
+        outcomeStatus: item.outcomeStatus,
+        connectsSpent: item.connectsSpent,
+        isBoosted: !item.isBoosted,
+      });
+    } finally {
+      setUpdatingId((prev) => (prev === item.id ? null : prev));
+    }
+  };
+
+  const handleCommitConnects = async (item: ProposalRecord) => {
+    const raw = connectsDrafts[item.id];
+    if (raw === undefined) return;
+    const trimmed = raw.trim();
+    const parsed =
+      trimmed === ""
+        ? null
+        : Number.isFinite(Number(trimmed)) && Number(trimmed) >= 0
+          ? Math.floor(Number(trimmed))
+          : item.connectsSpent;
+    if (parsed === item.connectsSpent) return;
+
+    setUpdatingId(item.id);
+    try {
+      await onUpdateOutcome(item.id, {
+        outcomeStatus: item.outcomeStatus,
+        connectsSpent: parsed,
+        isBoosted: item.isBoosted,
+      });
+    } finally {
+      setUpdatingId((prev) => (prev === item.id ? null : prev));
     }
   };
 
@@ -114,6 +228,117 @@ export function TrackerView({
           <SummaryCard label="Viewed" value={stats.viewed} />
           <SummaryCard label="Interviews" value={stats.interviews} accent />
           <SummaryCard label="Hired" value={stats.hired} accent />
+        </div>
+      </section>
+
+      {/* Connects ROI & Angle Analytics */}
+      <section
+        aria-label="Connects ROI and Angle Analytics"
+        className="rounded-xl border border-white/[0.08] bg-[#111114] p-4"
+      >
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <h2 className="font-mono text-xs font-semibold uppercase tracking-wider text-[#F4F4F5]">
+            Connects ROI &amp; Angle Analytics
+          </h2>
+          <span className="font-mono text-[11px] text-[#71717A]">
+            Replies = Viewed, Interview, or Hired
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 gap-3 lg:grid-cols-12">
+          {/* Left: Connects ROI Metrics */}
+          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:col-span-5 lg:grid-cols-2">
+            <div className="rounded-lg border border-white/[0.08] bg-[#09090B] p-3">
+              <div className="text-[11px] font-medium text-[#A1A1AA]">
+                Total Connects Spent
+              </div>
+              <div className="mt-1 font-mono text-xl font-bold text-[#F4F4F5] tabular-nums">
+                {stats.totalConnectsSpent}
+              </div>
+            </div>
+
+            <div className="rounded-lg border border-white/[0.08] bg-[#09090B] p-3">
+              <div className="text-[11px] font-medium text-[#A1A1AA]">
+                Avg Connects / Reply
+              </div>
+              <div className="mt-1 font-mono text-xl font-bold text-[#10B981] tabular-nums">
+                {stats.avgConnectsPerReply}
+              </div>
+            </div>
+
+            <div className="col-span-2 rounded-lg border border-white/[0.08] bg-[#09090B] p-3 sm:col-span-1 lg:col-span-2">
+              <div className="text-[11px] font-medium text-[#A1A1AA]">
+                Boosted vs. Organic Reply Rate
+              </div>
+              <div className="mt-1.5 grid grid-cols-2 gap-2">
+                <div className="rounded border border-[#F59E0B]/25 bg-[#F59E0B]/10 px-2.5 py-1.5">
+                  <div className="flex items-center gap-1 font-mono text-[10px] font-semibold text-[#F59E0B]">
+                    <ZapIcon className="h-3 w-3" />
+                    Boosted
+                  </div>
+                  <div className="mt-0.5 font-mono text-sm font-bold text-[#F4F4F5] tabular-nums">
+                    {formatRate(stats.boostedReplyCount, stats.boostedSentCount)}
+                    <span className="ml-1 text-[10px] font-normal text-[#A1A1AA]">
+                      ({stats.boostedReplyCount}/{stats.boostedSentCount})
+                    </span>
+                  </div>
+                </div>
+                <div className="rounded border border-white/[0.08] bg-[#18181B] px-2.5 py-1.5">
+                  <div className="font-mono text-[10px] font-semibold text-[#A1A1AA]">
+                    Organic
+                  </div>
+                  <div className="mt-0.5 font-mono text-sm font-bold text-[#F4F4F5] tabular-nums">
+                    {formatRate(stats.organicReplyCount, stats.organicSentCount)}
+                    <span className="ml-1 text-[10px] font-normal text-[#A1A1AA]">
+                      ({stats.organicReplyCount}/{stats.organicSentCount})
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Right: Proposal Angle Breakdown */}
+          <div className="rounded-lg border border-white/[0.08] bg-[#09090B] p-3 lg:col-span-7">
+            <div className="mb-2.5 flex items-center justify-between">
+              <span className="text-[11px] font-medium text-[#A1A1AA]">
+                Reply &amp; Interview Breakdown by Angle
+              </span>
+              <span className="font-mono text-[10px] text-[#71717A]">
+                Sent · Replies · Interviews
+              </span>
+            </div>
+            <div className="space-y-2.5">
+              {stats.angleBreakdown.map((row) => {
+                const replyPct =
+                  row.sent > 0 ? Math.round((row.replies / row.sent) * 100) : 0;
+                return (
+                  <div key={row.label} className="space-y-1">
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                      <span className="font-medium text-[#F4F4F5]">
+                        {row.label}
+                      </span>
+                      <div className="flex items-center gap-2 font-mono text-[11px] tabular-nums">
+                        <span className="text-[#A1A1AA]">{row.sent} sent</span>
+                        <span className="text-[#10B981]">
+                          {row.replies} replies ({formatRate(row.replies, row.sent)})
+                        </span>
+                        <span className="text-[#F59E0B]">
+                          {row.interviews} int
+                        </span>
+                      </div>
+                    </div>
+                    <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#18181B]">
+                      <div
+                        style={{ width: `${replyPct}%` }}
+                        className="h-full rounded-full bg-[#10B981] transition-all"
+                      />
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
         </div>
       </section>
 
@@ -186,6 +411,13 @@ export function TrackerView({
           filtered.map((item) => {
             const activeAngle =
               item.angles[item.activeAngleIndex] ?? item.angles[0];
+            const connectsValue =
+              connectsDrafts[item.id] !== undefined
+                ? connectsDrafts[item.id]
+                : item.connectsSpent !== null && item.connectsSpent !== undefined
+                  ? String(item.connectsSpent)
+                  : "";
+
             return (
               <article
                 key={item.id}
@@ -208,6 +440,18 @@ export function TrackerView({
                           {esp}
                         </span>
                       ))}
+                      {item.connectsSpent !== null &&
+                        item.connectsSpent !== undefined && (
+                          <span className="rounded border border-white/[0.08] bg-[#09090B] px-1.5 py-0.5 font-mono text-[10px] text-[#A1A1AA] tabular-nums">
+                            {item.connectsSpent} Connects
+                          </span>
+                        )}
+                      {item.isBoosted && (
+                        <span className="inline-flex items-center gap-1 rounded border border-[#F59E0B]/35 bg-[#F59E0B]/15 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[#F59E0B]">
+                          <ZapIcon className="h-2.5 w-2.5" />
+                          Boosted
+                        </span>
+                      )}
                     </div>
 
                     <h3 className="mt-1.5 text-sm font-semibold text-[#F4F4F5] sm:text-base">
@@ -250,29 +494,81 @@ export function TrackerView({
                   </button>
                 </div>
 
-                {/* One-tap Outcome Status Pills */}
-                <div className="mt-3 flex flex-wrap items-center gap-1.5 border-t border-white/[0.08] pt-3">
-                  <span className="mr-1 text-[11px] font-medium text-[#71717A]">
-                    Outcome:
-                  </span>
-                  {OUTCOME_OPTIONS.map((opt) => {
-                    const isCurrent = item.outcomeStatus === opt.value;
-                    return (
-                      <button
-                        key={opt.value}
-                        type="button"
-                        disabled={updatingId === item.id}
-                        onClick={() => handleStatusClick(item.id, opt.value)}
-                        className={`min-h-[32px] rounded-md border px-2.5 py-1 text-xs font-medium transition-colors disabled:opacity-50 ${
-                          isCurrent
-                            ? opt.activeClass
-                            : "border-white/[0.08] bg-[#09090B] text-[#A1A1AA] hover:border-white/[0.16] hover:text-[#F4F4F5]"
-                        }`}
+                {/* One-tap Outcome Status Pills + Inline Connects & Boosted Controls */}
+                <div className="mt-3 flex flex-wrap items-center justify-between gap-2.5 border-t border-white/[0.08] pt-3">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="mr-1 text-[11px] font-medium text-[#71717A]">
+                      Outcome:
+                    </span>
+                    {OUTCOME_OPTIONS.map((opt) => {
+                      const isCurrent = item.outcomeStatus === opt.value;
+                      return (
+                        <button
+                          key={opt.value}
+                          type="button"
+                          disabled={updatingId === item.id}
+                          onClick={() => handleStatusClick(item, opt.value)}
+                          className={`min-h-[32px] rounded-md border px-2.5 py-1 text-xs font-medium transition-colors disabled:opacity-50 ${
+                            isCurrent
+                              ? opt.activeClass
+                              : "border-white/[0.08] bg-[#09090B] text-[#A1A1AA] hover:border-white/[0.16] hover:text-[#F4F4F5]"
+                          }`}
+                        >
+                          {opt.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-1.5 rounded-md border border-white/[0.08] bg-[#09090B] px-2 py-1">
+                      <label
+                        htmlFor={`tracker-connects-${item.id}`}
+                        className="font-mono text-[10px] text-[#71717A]"
                       >
-                        {opt.label}
-                      </button>
-                    );
-                  })}
+                        Connects
+                      </label>
+                      <input
+                        id={`tracker-connects-${item.id}`}
+                        type="number"
+                        min={0}
+                        max={999}
+                        inputMode="numeric"
+                        disabled={updatingId === item.id}
+                        value={connectsValue}
+                        onChange={(e) =>
+                          setConnectsDrafts((prev) => ({
+                            ...prev,
+                            [item.id]: e.target.value,
+                          }))
+                        }
+                        onBlur={() => void handleCommitConnects(item)}
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter") {
+                            e.currentTarget.blur();
+                          }
+                        }}
+                        placeholder="16"
+                        aria-label={`Connects spent for ${item.jobTitle}`}
+                        className="h-6 w-12 rounded border border-white/[0.08] bg-[#18181B] px-1 text-center font-mono text-xs text-[#F4F4F5] placeholder:text-[#71717A] tabular-nums focus:border-[#10B981]/60 focus:outline-none"
+                      />
+                    </div>
+
+                    <button
+                      type="button"
+                      disabled={updatingId === item.id}
+                      aria-pressed={item.isBoosted}
+                      onClick={() => void handleToggleBoosted(item)}
+                      className={`inline-flex min-h-[30px] items-center gap-1 rounded-md border px-2.5 py-1 font-mono text-[11px] font-semibold transition-colors disabled:opacity-50 ${
+                        item.isBoosted
+                          ? "border-[#F59E0B]/40 bg-[#F59E0B]/15 text-[#F59E0B]"
+                          : "border-white/[0.08] bg-[#09090B] text-[#71717A] hover:border-white/[0.16] hover:text-[#F4F4F5]"
+                      }`}
+                    >
+                      <ZapIcon className="h-3 w-3" />
+                      Boosted
+                    </button>
+                  </div>
                 </div>
               </article>
             );

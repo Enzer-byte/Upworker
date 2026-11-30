@@ -31,8 +31,17 @@ export interface JobAnalysis {
   verdictReason: string;
   recommendedPreset: WritingPreset;
   secretKeyword: string | null;
+  loomRequested: boolean;
   screeningQuestions: string[];
   trapAlerts: PromptTrapAlert[];
+}
+
+export interface LoomScript {
+  hook: string;
+  leak: string;
+  proof: string;
+  cta: string;
+  estimatedSeconds: number;
 }
 
 export interface ProofMatch {
@@ -90,9 +99,12 @@ export interface ProposalRecord {
   analysis: JobAnalysis;
   proofMatches: ProofMatch[];
   angles: ProposalAngle[];
+  loomScript: LoomScript;
   activeAngleIndex: number;
   outcomeStatus: OutcomeStatus;
   outcomeNotes: string | null;
+  connectsSpent: number | null;
+  isBoosted: boolean;
   isDemoMode: boolean;
   createdAt: string;
   updatedAt: string;
@@ -110,6 +122,25 @@ export interface RefineProposalRequest {
   currentBody: string;
   lockedFacts: string[];
   secretKeyword: string | null;
+}
+
+export type ReplyTone =
+  | "technical_deep_dive"
+  | "concise_executive"
+  | "audit_followup";
+
+export interface GenerateReplyRequest {
+  clientMessage: string;
+  jobContext?: string;
+  tone: ReplyTone;
+}
+
+export interface GeneratedReply {
+  body: string;
+  tone: ReplyTone;
+  matchedProof: ProofMatch[];
+  lint: LintReport;
+  isDemoMode: boolean;
 }
 
 export interface KnowledgeCaseStudy {

@@ -1,31 +1,38 @@
 import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import { Geist, Instrument_Serif, JetBrains_Mono } from "next/font/google";
 import { PwaRegister } from "@/components/PwaRegister";
 import "./globals.css";
 
-const plusJakartaSans = Plus_Jakarta_Sans({
+const geist = Geist({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-plus-jakarta-sans",
+  variable: "--font-sans",
+  display: "swap",
+});
+
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-serif",
   display: "swap",
 });
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
-  variable: "--font-jetbrains-mono",
+  variable: "--font-mono",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Upworker — Obsidian Proposal Command Center",
+  title: "Upworker — Proposal Studio",
   description:
-    "High-signal Upwork proposal studio for Alex M. with trap scan, verified proof lock, and live sentence rhythm telemetry.",
+    "High-signal Upwork proposal studio with trap scan, verified proof lock, and live sentence rhythm telemetry.",
   manifest: "/manifest.webmanifest",
   applicationName: "Upworker",
   appleWebApp: {
     capable: true,
-    statusBarStyle: "black-translucent",
+    statusBarStyle: "default",
     title: "Upworker",
   },
   formatDetection: {
@@ -46,7 +53,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#09090B",
+  themeColor: "#F9F8F6",
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
@@ -62,15 +69,15 @@ export default function RootLayout({
     <html
       lang="en"
       data-type="software"
-      className={`${plusJakartaSans.variable} ${jetbrainsMono.variable} dark`}
+      className={`${geist.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable}`}
     >
       <head>
-        <meta name="theme-color" content="#09090B" />
+        <meta name="theme-color" content="#F9F8F6" />
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <link rel="manifest" href="/manifest.webmanifest" />
       </head>
-      <body className="min-h-screen bg-[#09090B] font-sans text-[#F4F4F5] antialiased selection:bg-[#10B981]/25 selection:text-[#10B981]">
+      <body className="min-h-screen bg-[#F9F8F6] font-sans text-[#141413] antialiased selection:bg-[#EFF6FF] selection:text-[#1D4ED8]">
         <PwaRegister />
         {children}
       </body>

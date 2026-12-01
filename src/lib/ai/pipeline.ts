@@ -22,7 +22,7 @@ import type {
   WritingPreset,
 } from "@/lib/types";
 
-const PRO_MODEL = "gemini-3-pro-preview";
+const PRO_MODEL = process.env.GEMINI_PRO_MODEL?.trim() || "gemini-3-flash-preview";
 const FLASH_MODEL = "gemini-3-flash-preview";
 
 export const GenerateRequestSchema = z.object({

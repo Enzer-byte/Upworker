@@ -167,24 +167,24 @@ export function ReplyAssistantView() {
       <div className="space-y-4 lg:col-span-5">
         <section
           aria-label="Client Interview Question Input"
-          className="rounded-xl border border-white/[0.08] bg-[#111114] p-4 sm:p-5"
+          className="rounded-xl border border-[#E5E3DC] bg-white p-5 sm:p-6"
         >
           <form onSubmit={handleDraftReply} className="space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap items-start justify-between gap-2">
               <div>
-                <h2 className="text-sm font-semibold tracking-tight text-[#F4F4F5] sm:text-base">
+                <h2 className="font-serif text-2xl tracking-tight text-[#141413]">
                   Client Reply Assistant
                 </h2>
-                <p className="text-xs text-[#A1A1AA]">
+                <p className="mt-0.5 text-xs text-[#575652]">
                   Paste a client message or interview question to draft a proof-backed reply.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={handleLoadSample}
-                className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#18181B] px-3 py-1.5 text-xs font-medium text-[#F4F4F5] transition-colors hover:border-white/[0.16]"
+                className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border border-[#E5E3DC] bg-[#F9F8F6] px-3 py-1.5 text-xs font-medium text-[#141413] transition-colors hover:border-[#D4D1C8] hover:bg-[#F2F0EB]"
               >
-                <SparklesIcon className="h-3.5 w-3.5 text-[#10B981]" />
+                <SparklesIcon className="h-3.5 w-3.5 text-[#1D4ED8]" />
                 Load Sample Client Question
               </button>
             </div>
@@ -192,7 +192,7 @@ export function ReplyAssistantView() {
             <div>
               <label
                 htmlFor="client-message-input"
-                className="mb-1.5 block text-xs font-medium text-[#A1A1AA]"
+                className="mb-1.5 block text-xs font-medium text-[#575652]"
               >
                 Client Message / Interview Question
               </label>
@@ -202,14 +202,14 @@ export function ReplyAssistantView() {
                 onChange={(e) => setClientMessage(e.target.value)}
                 placeholder="Paste the client's Upwork reply, technical question, or interview prompt..."
                 rows={7}
-                className="min-h-[170px] w-full resize-y rounded-lg border border-white/[0.08] bg-[#09090B] px-3.5 py-3 text-sm leading-relaxed text-[#F4F4F5] placeholder:text-[#71717A] focus:border-[#10B981]/60 focus:outline-none focus:ring-1 focus:ring-[#10B981]/40"
+                className="min-h-[170px] w-full resize-y rounded-lg border border-[#E5E3DC] bg-[#F9F8F6] px-3.5 py-3 text-sm leading-relaxed text-[#141413] placeholder:text-[#8C8A82] focus:border-[#1D4ED8] focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#1D4ED8]/25"
               />
             </div>
 
             <div>
               <label
                 htmlFor="reply-job-context-input"
-                className="mb-1.5 block text-xs font-medium text-[#A1A1AA]"
+                className="mb-1.5 block text-xs font-medium text-[#575652]"
               >
                 Job Context (optional)
               </label>
@@ -219,13 +219,13 @@ export function ReplyAssistantView() {
                 value={jobContext}
                 onChange={(e) => setJobContext(e.target.value)}
                 placeholder="e.g., DTC skincare, Klaviyo + Shopify, 14% attribution..."
-                className="min-h-[40px] w-full rounded-lg border border-white/[0.08] bg-[#09090B] px-3.5 py-2 text-sm text-[#F4F4F5] placeholder:text-[#71717A] focus:border-[#10B981]/60 focus:outline-none focus:ring-1 focus:ring-[#10B981]/40"
+                className="min-h-[40px] w-full rounded-lg border border-[#E5E3DC] bg-[#F9F8F6] px-3.5 py-2 text-sm text-[#141413] placeholder:text-[#8C8A82] focus:border-[#1D4ED8] focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#1D4ED8]/25"
               />
             </div>
 
             {/* 3 Tone Pills */}
             <div>
-              <span className="mb-2 block text-xs font-medium text-[#A1A1AA]">
+              <span className="mb-2 block text-xs font-medium text-[#575652]">
                 Reply Tone
               </span>
               <div
@@ -244,18 +244,18 @@ export function ReplyAssistantView() {
                       onClick={() => setTone(opt.value)}
                       className={`flex min-h-[40px] flex-col items-start justify-center rounded-lg border px-3 py-2 text-left transition-colors ${
                         isSelected
-                          ? "border-[#10B981]/50 bg-[#10B981]/15 text-[#F4F4F5]"
-                          : "border-white/[0.08] bg-[#09090B] text-[#A1A1AA] hover:border-white/[0.16] hover:text-[#F4F4F5]"
+                          ? "border-[#BFDBFE] bg-[#EFF6FF] text-[#141413]"
+                          : "border-[#E5E3DC] bg-[#F9F8F6] text-[#575652] hover:border-[#D4D1C8] hover:text-[#141413]"
                       }`}
                     >
                       <span
                         className={`text-xs font-semibold ${
-                          isSelected ? "text-[#10B981]" : "text-[#F4F4F5]"
+                          isSelected ? "text-[#1D4ED8]" : "text-[#141413]"
                         }`}
                       >
                         {opt.label}
                       </span>
-                      <span className="mt-0.5 text-[10px] text-[#71717A]">
+                      <span className="mt-0.5 text-[10px] text-[#8C8A82]">
                         {opt.hint}
                       </span>
                     </button>
@@ -267,7 +267,7 @@ export function ReplyAssistantView() {
             {error && (
               <div
                 role="alert"
-                className="flex items-start gap-2 rounded-lg border border-[#EF4444]/30 bg-[#EF4444]/10 px-3.5 py-2.5 text-xs text-[#EF4444]"
+                className="flex items-start gap-2 rounded-lg border border-[#FECACA] bg-[#FEF2F2] px-3.5 py-2.5 text-xs text-[#B91C1C]"
               >
                 <AlertTriangleIcon className="mt-0.5 h-4 w-4 shrink-0" />
                 <span>{error}</span>
@@ -277,7 +277,7 @@ export function ReplyAssistantView() {
             <button
               type="submit"
               disabled={!clientMessage.trim() || isDrafting}
-              className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-[#10B981] px-4 py-2.5 text-sm font-semibold text-[#09090B] transition-colors hover:bg-[#34D399] disabled:cursor-not-allowed disabled:opacity-45"
+              className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-[#1D4ED8] px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#1E40AF] disabled:cursor-not-allowed disabled:opacity-45"
             >
               {isDrafting ? (
                 <>
@@ -301,15 +301,15 @@ export function ReplyAssistantView() {
         className="space-y-4 lg:col-span-7"
       >
         {!reply ? (
-          <div className="rounded-xl border border-dashed border-white/[0.12] bg-[#111114]/70 p-6 sm:p-8">
+          <div className="rounded-xl border border-dashed border-[#D4D1C8] bg-white p-6 sm:p-8">
             <div className="max-w-lg space-y-3">
-              <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#10B981]">
+              <p className="font-mono text-[11px] font-medium text-[#1D4ED8]">
                 Reply Assistant Standby
               </p>
-              <h3 className="text-lg font-semibold tracking-tight text-[#F4F4F5]">
+              <h3 className="font-serif text-2xl tracking-tight text-[#141413]">
                 Turn client follow-ups into proof-locked, human-cadence replies.
               </h3>
-              <p className="text-sm leading-relaxed text-[#A1A1AA]">
+              <p className="text-sm leading-relaxed text-[#575652]">
                 Paste a client interview question or load the sample Klaviyo Trigger Split question to test tone switching, proof matching, and live sentence rhythm telemetry.
               </p>
             </div>
@@ -318,14 +318,14 @@ export function ReplyAssistantView() {
           <div className="space-y-4">
             {/* Matched Proof Chips */}
             {reply.matchedProof.length > 0 && (
-              <div className="rounded-xl border border-white/[0.08] bg-[#111114] p-4">
+              <div className="rounded-xl border border-[#E5E3DC] bg-white p-4">
                 <div className="mb-2 flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-1.5 font-mono text-[11px] font-medium text-[#A1A1AA]">
-                    <ShieldCheckIcon className="h-3.5 w-3.5 text-[#10B981]" />
+                  <div className="flex items-center gap-1.5 font-mono text-[11px] font-medium text-[#575652]">
+                    <ShieldCheckIcon className="h-3.5 w-3.5 text-[#0F766E]" />
                     <span>Matched Proof Grounding</span>
                   </div>
                   {reply.isDemoMode && (
-                    <span className="rounded border border-[#F59E0B]/30 bg-[#F59E0B]/10 px-2 py-0.5 font-mono text-[10px] font-medium text-[#F59E0B]">
+                    <span className="rounded border border-[#FDE68A] bg-[#FFFBEB] px-2 py-0.5 font-mono text-[10px] font-medium text-[#B45309]">
                       Demo Mode
                     </span>
                   )}
@@ -334,16 +334,16 @@ export function ReplyAssistantView() {
                   {reply.matchedProof.map((proof) => (
                     <div
                       key={proof.id}
-                      className="rounded-lg border border-[#10B981]/25 bg-[#18181B] px-2.5 py-1.5 text-xs"
+                      className="rounded-lg border border-[#99F6E4] bg-[#F0FDFA] px-2.5 py-1.5 text-xs"
                     >
-                      <div className="flex items-center gap-1.5 font-semibold text-[#10B981]">
+                      <div className="flex items-center gap-1.5 font-semibold text-[#0F766E]">
                         <span>{proof.clientOrBrand}</span>
-                        <span className="font-mono text-[10px] font-normal text-[#71717A]">
+                        <span className="font-mono text-[10px] font-normal text-[#575652]">
                           · {proof.esp}
                         </span>
                       </div>
                       {proof.lockedFacts.length > 0 && (
-                        <div className="mt-0.5 font-mono text-[11px] text-[#F4F4F5]">
+                        <div className="mt-0.5 font-mono text-[11px] text-[#141413]">
                           {proof.lockedFacts.slice(0, 2).join(" · ")}
                         </div>
                       )}
@@ -354,13 +354,13 @@ export function ReplyAssistantView() {
             )}
 
             {/* Editable Reply + Rhythm Chart + Linter Telemetry */}
-            <div className="rounded-xl border border-white/[0.08] bg-[#111114] p-4 space-y-4">
+            <div className="space-y-4 rounded-xl border border-[#E5E3DC] bg-white p-4 sm:p-5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[#F4F4F5]">
+                  <span className="font-serif text-lg tracking-tight text-[#141413]">
                     Editable Reply Draft
                   </span>
-                  <span className="rounded bg-[#18181B] px-2 py-0.5 font-mono text-[10px] text-[#10B981]">
+                  <span className="rounded border border-[#BFDBFE] bg-[#EFF6FF] px-2 py-0.5 font-mono text-[10px] font-medium text-[#1D4ED8]">
                     {TONE_OPTIONS.find((t) => t.value === reply.tone)?.label ??
                       reply.tone}
                   </span>
@@ -369,7 +369,7 @@ export function ReplyAssistantView() {
                 <button
                   type="button"
                   onClick={handleCopy}
-                  className="hidden min-h-[34px] items-center gap-1.5 rounded-lg bg-[#10B981] px-3 py-1.5 text-xs font-semibold text-[#09090B] transition-colors hover:bg-[#34D399] md:inline-flex"
+                  className="hidden min-h-[34px] items-center gap-1.5 rounded-lg bg-[#1D4ED8] px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-[#1E40AF] md:inline-flex"
                 >
                   {copied ? (
                     <>
@@ -394,32 +394,32 @@ export function ReplyAssistantView() {
                   value={editedBody}
                   onChange={(e) => setEditedBody(e.target.value)}
                   rows={9}
-                  className="min-h-[200px] w-full resize-y rounded-lg border border-white/[0.08] bg-[#09090B] p-3.5 text-sm leading-relaxed text-[#F4F4F5] placeholder:text-[#71717A] focus:border-[#10B981]/60 focus:outline-none focus:ring-1 focus:ring-[#10B981]/40"
+                  className="min-h-[200px] w-full resize-y rounded-lg border border-[#E5E3DC] bg-[#F9F8F6] p-3.5 text-sm leading-relaxed text-[#141413] placeholder:text-[#8C8A82] focus:border-[#1D4ED8] focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#1D4ED8]/25"
                 />
               </div>
 
               {/* Live Sentence Rhythm Bar Chart + Humanized Linter Telemetry */}
-              <div className="rounded-lg border border-white/[0.08] bg-[#09090B] p-3.5">
+              <div className="rounded-lg border border-[#E5E3DC] bg-[#F9F8F6] p-3.5">
                 <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#A1A1AA]">
+                    <span className="font-mono text-[11px] font-semibold text-[#575652]">
                       Sentence Rhythm
                     </span>
-                    <span className="rounded bg-[#18181B] px-1.5 py-0.5 font-mono text-[10px] text-[#71717A] tabular-nums">
+                    <span className="rounded border border-[#E5E3DC] bg-white px-1.5 py-0.5 font-mono text-[10px] text-[#8C8A82] tabular-nums">
                       {sentenceMetrics.length} sentences
                     </span>
                   </div>
-                  <div className="flex items-center gap-3 font-mono text-[10px] text-[#71717A]">
+                  <div className="flex items-center gap-3 font-mono text-[10px] text-[#8C8A82]">
                     <span className="inline-flex items-center gap-1">
-                      <span className="h-2 w-2 rounded-xs bg-[#10B981]" />
+                      <span className="h-2 w-2 rounded-xs bg-[#0F766E]" />
                       8–25w
                     </span>
                     <span className="inline-flex items-center gap-1">
-                      <span className="h-2 w-2 rounded-xs bg-[#71717A]" />
+                      <span className="h-2 w-2 rounded-xs bg-[#8C8A82]" />
                       &lt;8w
                     </span>
                     <span className="inline-flex items-center gap-1">
-                      <span className="h-2 w-2 rounded-xs bg-[#F59E0B]" />
+                      <span className="h-2 w-2 rounded-xs bg-[#B45309]" />
                       &gt;25w
                     </span>
                   </div>
@@ -428,10 +428,10 @@ export function ReplyAssistantView() {
                 {/* Vertical Bar Chart */}
                 <div
                   aria-label="Reply sentence length distribution"
-                  className="flex h-16 items-end gap-1 rounded-md border border-white/[0.06] bg-[#111114] px-2.5 py-2"
+                  className="flex h-16 items-end gap-1 rounded-md border border-[#E5E3DC] bg-white px-2.5 py-2"
                 >
                   {sentenceMetrics.length === 0 ? (
-                    <span className="m-auto font-mono text-[11px] text-[#71717A]">
+                    <span className="m-auto font-mono text-[11px] text-[#8C8A82]">
                       No sentences detected
                     </span>
                   ) : (
@@ -442,12 +442,12 @@ export function ReplyAssistantView() {
                       );
                       const barColor =
                         s.words > 32
-                          ? "bg-[#EF4444]"
+                          ? "bg-[#B91C1C]"
                           : s.words > 25
-                            ? "bg-[#F59E0B]"
+                            ? "bg-[#B45309]"
                             : s.words >= 8
-                              ? "bg-[#10B981]"
-                              : "bg-[#71717A]";
+                              ? "bg-[#0F766E]"
+                              : "bg-[#8C8A82]";
                       return (
                         <div
                           key={s.index}
@@ -456,7 +456,7 @@ export function ReplyAssistantView() {
                         >
                           <div
                             style={{ height: `${heightPct}%` }}
-                            className={`w-full min-w-[4px] rounded-t-xs transition-all ${barColor} opacity-85 group-hover:opacity-100`}
+                            className={`w-full min-w-[4px] rounded-t-xs transition-[opacity,background-color] ${barColor} opacity-85 group-hover:opacity-100`}
                           />
                         </div>
                       );
@@ -497,14 +497,14 @@ export function ReplyAssistantView() {
                 </div>
 
                 {reply.lint.issues.length > 0 && (
-                  <ul className="mt-3 space-y-1.5 border-t border-white/[0.08] pt-3">
+                  <ul className="mt-3 space-y-1.5 border-t border-[#E5E3DC] pt-3">
                     {reply.lint.issues.map((issue, idx) => (
                       <li
                         key={`${issue.gate}-${idx}`}
                         className={`flex items-start gap-2 text-xs ${
                           issue.severity === "error"
-                            ? "text-[#EF4444]"
-                            : "text-[#F59E0B]"
+                            ? "text-[#B91C1C]"
+                            : "text-[#B45309]"
                         }`}
                       >
                         <AlertTriangleIcon className="mt-0.5 h-3.5 w-3.5 shrink-0" />
@@ -521,12 +521,12 @@ export function ReplyAssistantView() {
 
       {/* Sticky Mobile Copy Reply Bar (< 768px) */}
       {reply && (
-        <div className="safe-bottom fixed inset-x-0 bottom-0 z-40 border-t border-white/[0.08] bg-[#111114]/95 px-3 py-2.5 backdrop-blur-md md:hidden">
+        <div className="safe-bottom fixed inset-x-0 bottom-0 z-40 border-t border-[#E5E3DC] bg-white/95 px-3 py-2.5 backdrop-blur-sm md:hidden">
           <div className="mx-auto max-w-lg">
             <button
               type="button"
               onClick={handleCopy}
-              className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-[#10B981] px-4 py-2 text-sm font-semibold text-[#09090B] active:bg-[#34D399]"
+              className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-[#1D4ED8] px-4 py-2 text-sm font-medium text-white active:bg-[#1E40AF]"
             >
               {copied ? (
                 <>
@@ -559,17 +559,17 @@ function ReplyLintMetric({
   ok: boolean;
 }) {
   return (
-    <div className="rounded-md border border-white/[0.06] bg-[#111114] px-2.5 py-2">
-      <div className="text-[11px] font-medium text-[#A1A1AA]">{label}</div>
+    <div className="rounded-md border border-[#E5E3DC] bg-white px-2.5 py-2">
+      <div className="text-[11px] font-medium text-[#575652]">{label}</div>
       <div className="mt-0.5 flex items-baseline justify-between gap-1">
         <span
           className={`font-mono text-sm font-semibold tabular-nums ${
-            ok ? "text-[#10B981]" : "text-[#F59E0B]"
+            ok ? "text-[#0F766E]" : "text-[#B45309]"
           }`}
         >
           {value}
         </span>
-        <span className="font-mono text-[10px] text-[#71717A]">{target}</span>
+        <span className="font-mono text-[10px] text-[#8C8A82]">{target}</span>
       </div>
     </div>
   );

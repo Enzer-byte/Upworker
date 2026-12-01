@@ -1,0 +1,171 @@
+{
+  "source": "sample-freelancer-profile-template",
+  "extracted_date": "2026-01-01",
+  "freelancer": {
+    "name": "Alex M.",
+    "account_name": "Alex Morgan",
+    "profile_url": "https://www.upwork.com/freelancers/~example",
+    "headline": "Klaviyo Email Expert | Flows, Segmentation & Campaigns for Shopify",
+    "hourly_rate": "$25.00/hr",
+    "job_success": "100% Job Success",
+    "badge": "Top Rated",
+    "total_earnings": "$10K+",
+    "total_jobs": 15,
+    "completed_jobs": 12,
+    "in_progress_jobs": 3,
+    "connects": 120,
+    "availability": "More than 30 hrs/week",
+    "avg_response_time": "0-4 hours"
+  },
+  "certifications": [
+    {
+      "name": "Klaviyo Product Certificate",
+      "provider": "Klaviyo Inc.",
+      "issued": "January 2026",
+      "expires": "January 2028",
+      "certification_id": "CERT-PRODUCT-001",
+      "credential_url": "https://credential.klaviyo.com/example-product"
+    },
+    {
+      "name": "Klaviyo Deliverability Certificate",
+      "provider": "Klaviyo Inc.",
+      "issued": "January 2026",
+      "expires": "January 2028",
+      "certification_id": "CERT-DELIV-002",
+      "credential_url": "https://credential.klaviyo.com/example-deliverability"
+    }
+  ],
+  "case_studies": [
+    {
+      "id": "sample-beauty-scale",
+      "title": "Scaled Klaviyo Attributed Revenue for DTC Beauty Brand",
+      "client": "Sample Beauty Co.",
+      "esp": "Klaviyo",
+      "metrics": [
+        "$50K+ in Klaviyo-attributed revenue in 30 days",
+        "35% attributed email revenue",
+        "40% lift in flow conversion rate"
+      ],
+      "actions": [
+        "Rebuilt Welcome, Abandoned Cart, and Post-Purchase flows",
+        "Cleaned unengaged segments and aligned SPF/DKIM/DMARC",
+        "Launched weekly RPR-focused campaign calendar"
+      ],
+      "attachment_filename": "Sample-Klaviyo-Case-Study.pdf"
+    },
+    {
+      "id": "sample-shopify-0-to-23",
+      "title": "From-Scratch Shopify Klaviyo Setup",
+      "client": "Sample Wellness Store",
+      "esp": "Klaviyo",
+      "metrics": [
+        "Attributed email revenue grew from 0% to 22% in 14 days"
+      ],
+      "actions": [
+        "Implemented core lifecycle flows and signup pop-ups",
+        "Configured behavioral triggers and engagement segmentation"
+      ],
+      "dates": "2026-01 - 2026-02",
+      "contract_amount": "$600.00 Fixed price"
+    },
+    {
+      "id": "sample-brevo-14k",
+      "title": "Brevo Lifecycle Automation & Campaign Overhaul",
+      "client": "Sample Audio Brand",
+      "esp": "Brevo",
+      "metrics": [
+        "Added extra $14k in attributed campaign revenue"
+      ],
+      "dates": "2025-10 - 2025-12",
+      "contract_amount": "$500.00 Fixed price"
+    },
+    {
+      "id": "sample-dtc-breadth",
+      "title": "Multi-Vertical DTC eCommerce Experience",
+      "metrics": [
+        "15+ DTC eCommerce brands across beauty, wellness, fashion, and food"
+      ]
+    }
+  ],
+  "brand_experience": [
+    {
+      "brand": "Sample Wellness Co.",
+      "region": "Australia",
+      "vertical": "DTC wellness",
+      "stack": ["Shopify", "Klaviyo"],
+      "dates": "2025 - Present",
+      "scope": [
+        "Klaviyo account audit and flow optimization",
+        "Behavioral segmentation and list hygiene"
+      ]
+    },
+    {
+      "brand": "Sample Fashion Brand",
+      "region": "United States",
+      "vertical": "DTC apparel",
+      "stack": ["Shopify", "Omnisend"],
+      "dates": "2025 - Present",
+      "scope": [
+        "Campaign calendar and automated lifecycle flows"
+      ]
+    }
+  ],
+  "testimonials": [
+    {
+      "rating": 5.0,
+      "job_title": "Klaviyo Email Marketing Flows & Campaign Setup",
+      "dates": "2026-01 - 2026-02",
+      "amount": "$500.00 Fixed price",
+      "endorsements": ["Clear Communicator", "Committed to Quality", "Detail Oriented"],
+      "quote": "Fast turnaround, clean flow architecture, and zero hand-holding required on edits."
+    },
+    {
+      "rating": 5.0,
+      "job_title": "Brevo Email Automation Specialist",
+      "dates": "2025-10 - 2025-12",
+      "amount": "$500.00 Fixed price",
+      "endorsements": ["Reliable", "Solution Oriented"],
+      "quote": "Responsive, thorough with deliverability checks, and easy to work with."
+    }
+  ],
+  "esps_and_capabilities": {
+    "esps_and_platforms": ["Klaviyo", "Omnisend", "Brevo", "Mailchimp", "ActiveCampaign", "Shopify"],
+    "flows": [
+      "Welcome",
+      "Abandoned Cart / Checkout",
+      "Browse Abandonment",
+      "Post-Purchase",
+      "Win-Back",
+      "Replenishment",
+      "Sunset / List Hygiene"
+    ],
+    "deliverability": [
+      "SPF, DKIM, and DMARC DNS setup",
+      "Domain warm-up",
+      "List hygiene & suppression management"
+    ],
+    "segmentation": [
+      "Engagement-based segmentation",
+      "RFM segmentation",
+      "CLV & predictive analytics"
+    ],
+    "design_and_conversion": [
+      "Figma-to-Klaviyo responsive templates",
+      "Pop-up optimization",
+      "A/B testing & RPR optimization"
+    ]
+  },
+  "core_workflow": [
+    "1. Audit current ESP and store setup",
+    "2. Fix highest-value revenue flows first",
+    "3. Optimize campaigns against revenue per recipient"
+  ],
+  "default_cta_3_things": {
+    "verbatim": "Send me three things and I'll tell you what I'd fix first: your store URL, your current ESP, and your biggest email challenge (revenue, flows, or deliverability).",
+    "items": [
+      "Your store URL",
+      "Your current ESP",
+      "Your biggest email challenge (revenue, flows, or deliverability)"
+    ]
+  }
+}

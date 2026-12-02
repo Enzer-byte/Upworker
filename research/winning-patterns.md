@@ -130,3 +130,20 @@ Clients scan dozens of proposals in seconds. Line 1 acts as the preview title in
 - **6-Month Lead Rule:** Track past interviewed or high-fit leads and re-contact them every **6 months** with a brief check-in.
 - **Feedback Mandatory:** Only contracts with closed client feedback meaningfully boost Upwork search ranking — politely ask satisfied clients to close the contract and leave a review once deliverables ship.
 
+---
+
+## 7. Profile & Portfolio Optimization (Non-Loom Conversion Engine)
+
+### 7.1 Search-Engine Profile Architecture
+- **One Primary Keyword Phrase:** Upwork is a search engine first, resume second. Choose one exact commercial phrase (e.g., *"Klaviyo email marketing expert for Shopify brands"*) and reinforce it across your **Title**, **Overview**, **Project Catalog**, **Consultations**, and **Skills**.
+- **Outcome-Driven Opening 2 Lines:** Never start your profile overview with *"I am an experienced X with 5 years of experience."* Lead with who you help, the commercial outcome, and the mechanism.
+- **20-Project Catalog Indexing:** Fill out all **20** Project Catalog slots with targeted variations of your core service, embedding your primary keyword in every title, overview, and specification.
+- **Consultation Builder Indexing:** Fill out every field in the 1-on-1 Consultation setup (areas of expertise + custom keywords) so Upwork indexes them in search.
+
+### 7.2 High-Converting Portfolio & Case Study Structure
+- **4-Part Proof Format:** Every portfolio item should answer: (1) What was the problem? (2) Why did it matter? (3) What did you do? (4) What changed afterward?
+- **Visual Process Roadmaps:** Show your workflow on a clean visual canvas (e.g., welcome flow triggers, delays, and conditional splits) to remove buyer risk.
+- **Speculative / Teardown Work:** Create mock deliverables for recognizable brands to prove craft even before collecting dozens of platform reviews.
+- **Targeted Proposal Attachments:** Attach only **1–2** of your most relevant portfolio items or case studies per proposal.
+
+

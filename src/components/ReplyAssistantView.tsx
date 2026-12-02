@@ -45,6 +45,16 @@ const TONE_OPTIONS: Array<{
     label: "Audit Follow-Up",
     hint: "Diagnostic check + next-step CTA",
   },
+  {
+    value: "answer_and_pivot",
+    label: "Answer & Pivot (15m Call)",
+    hint: "Answer each question, pivot to Upwork call",
+  },
+  {
+    value: "three_day_followup",
+    label: "3-Day Follow-Up",
+    hint: "Day 1 / Day 2 / Day 3 silent-lead sequence",
+  },
 ];
 
 function computeSentenceMetrics(text: string) {

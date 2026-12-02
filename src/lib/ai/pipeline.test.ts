@@ -176,4 +176,38 @@ describe("Gemini & Demo Pipeline", () => {
     expect(auditReply.body).toContain("2.");
     expect(auditReply.body).toContain("3.");
   });
+
+  it("generates lint-passing client replies for answer_and_pivot and three_day_followup tones", async () => {
+    const answerPivotReply = await generateClientReply({
+      clientMessage: "What ESPs do you work with and how soon can you audit our flows?",
+      jobContext: "Shopify Klaviyo retention rebuild.",
+      tone: "answer_and_pivot",
+    });
+
+    expect(answerPivotReply.isDemoMode).toBe(true);
+    expect(answerPivotReply.tone).toBe("answer_and_pivot");
+    expect(answerPivotReply.lint.passed).toBe(true);
+    expect(answerPivotReply.body).toMatch(/15-min|Upwork/i);
+
+    const followUpReply = await generateClientReply({
+      clientMessage: "No reply yet after 3 days.",
+      jobContext: "Shopify Klaviyo welcome flow.",
+      tone: "three_day_followup",
+    });
+
+    expect(followUpReply.isDemoMode).toBe(true);
+    expect(followUpReply.tone).toBe("three_day_followup");
+    expect(followUpReply.lint.passed).toBe(true);
+    expect(followUpReply.body.toLowerCase()).toContain("stop contacting");
+  });
+
+  it("flags stale (6h+) and crowded (20+ proposals) job posts in trapAlerts", () => {
+    const staleAnalysis = analyzeJobDeterministic(
+      "Posted 8 hours ago. 20 to 50 proposals. Need a Klaviyo specialist for Shopify flows.",
+    );
+
+    const redFlags = staleAnalysis.trapAlerts.filter((alert) => alert.kind === "red_flag");
+    expect(redFlags.length).toBeGreaterThanOrEqual(1);
+    expect(redFlags.some((alert) => /6h\+|20\+|stale|crowded/i.test(alert.instruction))).toBe(true);
+  });
 });

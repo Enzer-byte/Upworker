@@ -42,7 +42,13 @@ export const RefineRequestSchema = z.object({
 export const GenerateReplyRequestSchema = z.object({
   clientMessage: z.string().trim().min(5, "Client message must be at least 5 characters."),
   jobContext: z.string().trim().optional(),
-  tone: z.enum(["technical_deep_dive", "concise_executive", "audit_followup"]),
+  tone: z.enum([
+    "technical_deep_dive",
+    "concise_executive",
+    "audit_followup",
+    "answer_and_pivot",
+    "three_day_followup",
+  ]),
 });
 
 const JobAnalysisSchema = z.object({
@@ -184,6 +190,10 @@ function detectRedFlags(rawJobText: string): PromptTrapAlert[] {
     {
       regex: /payment\s+(?:method\s+)?(?:not\s+verified|unverified)/i,
       instruction: "Unverified payment method flagged. Consider saving Connects unless client history is strong.",
+    },
+    {
+      regex: /\b(?:posted\s+(?:yesterday|\d+\s+days?\s+ago|[6-9]\s+hours?\s+ago|\d{2,}\s+hours?\s+ago)|(?:20\s+to\s+50|50\+|30\+|40\+)\s+proposals)\b/i,
+      instruction: "Stale or crowded post (6h+ / 20+ proposals). Avoid spraying Connects into Upwork's hidden pile unless invited.",
     },
   ];
 
@@ -888,9 +898,15 @@ async function runGeminiThreeAngles(
   const lockedFacts = getPrimaryLockedFacts(proofMatches);
 
   const prompt = [
-    "Generate 3 distinct Upwork proposal angles for Alex M. using a strict Two-Pass Humanized Writing pipeline:",
-    "Pass 1 (Internal Diagnosis): Audit banned words, flat sentence rhythm, lock verified facts verbatim, and identify the reader's next action.",
-    "Pass 2 (Reconstruction): Write crisp, natural prose (100–200 words per angle) with varied sentence lengths (mix 5–9 word punches with 16–24 word sentences; NEVER 3+ consecutive 14–18 word sentences). Zero em-dashes (—). Zero AI buzzwords (leverage, robust, delve, tapestry, testament, utilize, facilitate, seamlessly, elevate, resonate, game-changer, supercharge, unlock). Never start the pitch with 'I ' or 'I\\'m'.",
+    "Generate 3 distinct Upwork proposal angles for Alex M. using the 5-part 'Keep It Short' architecture + Two-Pass Humanized Writing pipeline:",
+    "5-Part Proposal Structure (Keep It Short, 100–175 words):",
+    "1. Their problem in their words (Line 1 is the mobile preview title; MUST pass the 'Swap Test'—if Line 1 could fit a different job post, rewrite it to name their exact brand/ESP/bottleneck).",
+    "2. One line on how you'd solve it (never say 'I can help with that' or 'I'd love to help').",
+    "3. One concrete proof point (locked metric/project).",
+    "4. One specific question proving you read the post.",
+    "5. Zero-Thinking CTA: suggest a quick 15-minute call via Upwork's built-in calendar (NEVER include external Zoom, Calendly, WhatsApp, email, or phone links).",
+    "Pass 1 (Internal Diagnosis): Audit banned words, flat sentence rhythm, lock verified facts verbatim, and weave exact job keywords for Upwork ranking.",
+    "Pass 2 (Reconstruction): Write crisp, natural prose with varied sentence lengths (mix 5–9 word punches with 16–24 word sentences; NEVER 3+ consecutive 14–18 word sentences). Zero em-dashes (—). Zero AI buzzwords (leverage, robust, delve, tapestry, testament, utilize, facilitate, seamlessly, elevate, resonate, game-changer, supercharge, unlock). Never start the pitch with 'I ' or 'I\\'m'.",
     analysis.secretKeyword
       ? `CRITICAL: Start EVERY proposal body with the exact secret keyword "${analysis.secretKeyword}" on Line 1.`
       : "",
@@ -1194,6 +1210,23 @@ function buildDemoReply(
       proofLine,
       `Available ${kb.freelancer.availability} with ${kb.freelancer.avg_response_time} response time. Send read-only access or a quick time to align on week-one priorities.`,
     ].join("\n\n");
+  } else if (tone === "answer_and_pivot") {
+    const technicalAnswer = isDeliverability
+      ? `First, domain auth comes before volume: align SPF, DKIM, and DMARC in DNS, then suppress 90-day unengaged contacts.`
+      : `First, keep a single ${esp} flow with Trigger Splits for product category and Universal Content Show/Hide logic for segment offers.`;
+
+    body = [
+      `Direct answers on your ${esp} questions:`,
+      technicalAnswer,
+      proofLine,
+      `Happy to walk through the exact setup on a quick 15-minute call. Grab a slot on my Upwork calendar in the chat whenever suits you.`,
+    ].join("\n\n");
+  } else if (tone === "three_day_followup") {
+    body = [
+      `Day 1: Did you get a chance to review my ${esp} proposal? Happy to hop on a quick 15-minute Upwork call to map week-one fixes.`,
+      `Day 2: Quick check-in. ${proofLine} Let me know if you want a 60-second teardown on your ${esp} flows.`,
+      `Day 3: Hi there, should I stop contacting you about this for now?`,
+    ].join("\n\n");
   } else {
     body = [
       `Here is the 3-point ${esp} audit plan to get quick wins live this week.`,
@@ -1223,7 +1256,10 @@ export async function generateClientReply(
   const syntheticAnalysis = analyzeJobDeterministic(combinedText);
   const matchedProof = matchProofPoints(syntheticAnalysis, kb);
   const lockedFacts = getPrimaryLockedFacts(matchedProof);
-  const minWords = validated.tone === "concise_executive" ? 45 : 70;
+  const minWords =
+    validated.tone === "concise_executive" || validated.tone === "three_day_followup"
+      ? 45
+      : 70;
   const ai = getGeminiClient();
 
   if (!ai) {
@@ -1257,6 +1293,10 @@ export async function generateClientReply(
       "Write a crisp, executive-ready reply (60–110 words) focused on business impact, speed to execution, and a frictionless next step.",
     audit_followup:
       "Write a structured 3-point audit follow-up outlining 3 concrete diagnostic checks (deliverability/auth, flow branching, and revenue capture) and closing with a clear next-step CTA.",
+    answer_and_pivot:
+      "Answer every client question clearly and individually first, then immediately pivot to a quick 15-minute call using Upwork's built-in calendar booking link (NEVER include external Zoom/Calendly/email/phone links).",
+    three_day_followup:
+      "Write a polite 3-touch follow-up sequence for a silent Upwork lead (Day 1 proposal/call check, Day 2 short value/proof nudge, Day 3 clean close 'Should I stop following up on this for now?').",
   };
 
   const prompt = [

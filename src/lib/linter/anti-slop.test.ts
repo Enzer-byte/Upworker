@@ -114,4 +114,39 @@ describe("lintProposal anti-slop 4-gate validator", () => {
       true,
     );
   });
+
+  it("flags Swap-Test generic filler phrases", () => {
+    const genericDraft = [
+      "Hi, my name is Alex and I have 5 years of experience in Klaviyo.",
+      "I can help with that and I'd love to help your store grow faster.",
+      "Let me know when you want to chat about your welcome flow setup.",
+    ].join(" ");
+
+    const report = lintProposal(genericDraft, { lockedFacts: [] });
+
+    expect(report.passed).toBe(false);
+    expect(report.bannedMatches).toEqual(
+      expect.arrayContaining([
+        "hi, my name is",
+        "years of experience",
+        "i can help with that",
+        "i'd love to help",
+      ]),
+    );
+  });
+
+  it("flags Upwork ToS safety violations for external links, emails, and off-platform contact", () => {
+    const unsafeDraft = [
+      "Your Klaviyo welcome flow is leaking checkout conversions on mobile.",
+      "Book a 15-minute slot on https://calendly.com/example/15min or ping me at founder@example.com or on WhatsApp.",
+      "We can review your flows on Zoom right away.",
+    ].join(" ");
+
+    const report = lintProposal(unsafeDraft, { lockedFacts: [] });
+
+    expect(report.passed).toBe(false);
+    const tosIssues = report.issues.filter((i) => i.gate === "tos_safety");
+    expect(tosIssues.length).toBeGreaterThanOrEqual(2);
+    expect(tosIssues.every((i) => i.severity === "error")).toBe(true);
+  });
 });

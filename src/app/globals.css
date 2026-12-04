@@ -1,28 +1,37 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-plus-jakarta-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: var(--font-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-serif), ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --color-obsidian-canvas: #09090B;
-  --color-obsidian-panel: #111114;
-  --color-obsidian-elevated: #18181B;
+  --color-paper-canvas: #F9F8F6;
+  --color-paper-card: #FFFFFF;
+  --color-paper-subtle: #F2F0EB;
 
-  --color-ink-primary: #F4F4F5;
-  --color-ink-secondary: #A1A1AA;
-  --color-ink-muted: #71717A;
+  --color-ink-primary: #141413;
+  --color-ink-secondary: #575652;
+  --color-ink-tertiary: #8C8A82;
 
-  --color-signal-emerald: #10B981;
-  --color-signal-amber: #F59E0B;
-  --color-signal-crimson: #EF4444;
+  --color-hairline: #E5E3DC;
+  --color-hairline-strong: #D4D1C8;
+
+  --color-cobalt: #1D4ED8;
+  --color-cobalt-hover: #1E40AF;
+  --color-cobalt-soft: #EFF6FF;
+  --color-cobalt-border: #BFDBFE;
+
+  --color-signal-emerald: #0F766E;
+  --color-signal-amber: #B45309;
+  --color-signal-crimson: #B91C1C;
 }
 
 @layer base {
   html,
   body {
-    background-color: #09090B;
-    color: #F4F4F5;
-    color-scheme: dark;
+    background-color: #F9F8F6;
+    color: #141413;
+    color-scheme: light;
     overflow-x: hidden;
     max-width: 100vw;
     -webkit-font-smoothing: antialiased;
@@ -49,10 +58,10 @@
   padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
 }
 
-.obsidian-border {
-  border: 1px solid rgba(255, 255, 255, 0.08);
+.editorial-border {
+  border: 1px solid #E5E3DC;
 }
 
-.obsidian-border-strong {
-  border: 1px solid rgba(255, 255, 255, 0.16);
+.editorial-border-strong {
+  border: 1px solid #D4D1C8;
 }

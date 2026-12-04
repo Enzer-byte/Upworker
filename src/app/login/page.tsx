@@ -66,42 +66,42 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-[#09090B] px-4 py-10 text-[#F4F4F5]">
+    <div className="flex min-h-screen flex-col items-center justify-center bg-[#F9F8F6] px-4 py-10 text-[#141413]">
       <div className="w-full max-w-md space-y-5">
         {/* Brand Header */}
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#10B981]/30 bg-[#10B981]/15 font-mono text-base font-bold text-[#10B981]">
+          <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#BFDBFE] bg-[#EFF6FF] font-serif text-xl text-[#1D4ED8]">
             U
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h1 className="font-mono text-lg font-bold tracking-tight text-[#F4F4F5]">
+              <h1 className="font-serif text-2xl tracking-tight text-[#141413]">
                 Upworker
               </h1>
-              <span className="h-1.5 w-1.5 rounded-full bg-[#10B981]" />
+              <span className="h-1.5 w-1.5 rounded-full bg-[#1D4ED8]" />
             </div>
-            <p className="text-xs text-[#A1A1AA]">
-              Alex M. · Single-user workspace access
+            <p className="text-xs text-[#575652]">
+              Single-user workspace access
             </p>
           </div>
         </div>
 
         {/* Demo Mode Notice */}
         {IS_DEMO_MODE && (
-          <div className="rounded-xl border border-[#F59E0B]/30 bg-[#F59E0B]/10 p-4">
+          <div className="rounded-xl border border-[#FDE68A] bg-[#FFFBEB] p-4">
             <div className="flex items-start gap-2.5">
-              <AlertTriangleIcon className="mt-0.5 h-4 w-4 shrink-0 text-[#F59E0B]" />
+              <AlertTriangleIcon className="mt-0.5 h-4 w-4 shrink-0 text-[#B45309]" />
               <div className="space-y-2 text-xs">
-                <p className="font-semibold text-[#F59E0B]">
+                <p className="font-semibold text-[#B45309]">
                   Running in Local Demo Mode
                 </p>
-                <p className="leading-relaxed text-[#A1A1AA]">
+                <p className="leading-relaxed text-[#575652]">
                   Supabase environment variables (
-                  <code className="font-mono text-[#F4F4F5]">
+                  <code className="rounded bg-[#F2F0EB] px-1 py-0.5 font-mono text-[#141413]">
                     NEXT_PUBLIC_SUPABASE_URL
                   </code>{" "}
                   and{" "}
-                  <code className="font-mono text-[#F4F4F5]">
+                  <code className="rounded bg-[#F2F0EB] px-1 py-0.5 font-mono text-[#141413]">
                     NEXT_PUBLIC_SUPABASE_ANON_KEY
                   </code>
                   ) are not configured. Proposals are stored locally in your
@@ -109,7 +109,7 @@ export default function LoginPage() {
                 </p>
                 <Link
                   href="/"
-                  className="inline-flex min-h-[38px] items-center justify-center rounded-lg bg-[#10B981] px-3.5 py-1.5 font-semibold text-[#09090B] transition-colors hover:bg-[#34D399]"
+                  className="inline-flex min-h-[38px] items-center justify-center rounded-lg bg-[#1D4ED8] px-3.5 py-1.5 font-medium text-white transition-colors hover:bg-[#1E40AF]"
                 >
                   Open Demo Studio
                 </Link>
@@ -119,27 +119,29 @@ export default function LoginPage() {
         )}
 
         {/* Sign-in Card */}
-        <div className="rounded-xl border border-white/[0.08] bg-[#111114] p-5 sm:p-6">
+        <div className="rounded-xl border border-[#E5E3DC] bg-white p-5 sm:p-6">
           <div className="mb-4 flex items-center justify-between">
-            <h2 className="text-base font-semibold text-[#F4F4F5]">Sign in</h2>
-            <span className="inline-flex items-center gap-1 font-mono text-[11px] font-medium text-[#10B981]">
+            <h2 className="font-serif text-xl tracking-tight text-[#141413]">
+              Sign in
+            </h2>
+            <span className="inline-flex items-center gap-1 font-mono text-[11px] font-medium text-[#0F766E]">
               <ShieldCheckIcon className="h-3.5 w-3.5" />
               Supabase Auth
             </span>
           </div>
 
           {/* Auth Mode Toggle */}
-          <div className="mb-4 grid grid-cols-2 gap-1 rounded-lg border border-white/[0.08] bg-[#09090B] p-1">
+          <div className="mb-4 grid grid-cols-2 gap-1 rounded-lg border border-[#E5E3DC] bg-[#F2F0EB] p-1">
             <button
               type="button"
               onClick={() => {
                 setAuthMode("password");
                 setError(null);
               }}
-              className={`min-h-[36px] rounded-md px-3 py-1.5 text-xs font-semibold transition-colors ${
+              className={`min-h-[36px] rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
                 authMode === "password"
-                  ? "bg-[#18181B] text-[#F4F4F5] ring-1 ring-white/[0.12]"
-                  : "text-[#A1A1AA] hover:text-[#F4F4F5]"
+                  ? "border border-[#D4D1C8] bg-white text-[#141413] shadow-2xs"
+                  : "border border-transparent text-[#575652] hover:text-[#141413]"
               }`}
             >
               Password
@@ -150,10 +152,10 @@ export default function LoginPage() {
                 setAuthMode("magic_link");
                 setError(null);
               }}
-              className={`min-h-[36px] rounded-md px-3 py-1.5 text-xs font-semibold transition-colors ${
+              className={`min-h-[36px] rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
                 authMode === "magic_link"
-                  ? "bg-[#18181B] text-[#F4F4F5] ring-1 ring-white/[0.12]"
-                  : "text-[#A1A1AA] hover:text-[#F4F4F5]"
+                  ? "border border-[#D4D1C8] bg-white text-[#141413] shadow-2xs"
+                  : "border border-transparent text-[#575652] hover:text-[#141413]"
               }`}
             >
               Magic Link
@@ -164,7 +166,7 @@ export default function LoginPage() {
             <div>
               <label
                 htmlFor="login-email"
-                className="mb-1 block text-xs font-medium text-[#A1A1AA]"
+                className="mb-1 block text-xs font-medium text-[#575652]"
               >
                 Allowed Email
               </label>
@@ -177,7 +179,7 @@ export default function LoginPage() {
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
                 disabled={IS_DEMO_MODE}
-                className="min-h-[42px] w-full rounded-lg border border-white/[0.08] bg-[#09090B] px-3 py-2 text-sm text-[#F4F4F5] placeholder:text-[#71717A] focus:border-[#10B981]/60 focus:outline-none focus:ring-1 focus:ring-[#10B981]/40 disabled:opacity-50"
+                className="min-h-[42px] w-full rounded-lg border border-[#E5E3DC] bg-[#F9F8F6] px-3 py-2 text-sm text-[#141413] placeholder:text-[#8C8A82] focus:border-[#1D4ED8] focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#1D4ED8]/25 disabled:opacity-50"
               />
             </div>
 
@@ -185,7 +187,7 @@ export default function LoginPage() {
               <div>
                 <label
                   htmlFor="login-password"
-                  className="mb-1 block text-xs font-medium text-[#A1A1AA]"
+                  className="mb-1 block text-xs font-medium text-[#575652]"
                 >
                   Password
                 </label>
@@ -198,7 +200,7 @@ export default function LoginPage() {
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••••••"
                   disabled={IS_DEMO_MODE}
-                  className="min-h-[42px] w-full rounded-lg border border-white/[0.08] bg-[#09090B] px-3 py-2 text-sm text-[#F4F4F5] placeholder:text-[#71717A] focus:border-[#10B981]/60 focus:outline-none focus:ring-1 focus:ring-[#10B981]/40 disabled:opacity-50"
+                  className="min-h-[42px] w-full rounded-lg border border-[#E5E3DC] bg-[#F9F8F6] px-3 py-2 text-sm text-[#141413] placeholder:text-[#8C8A82] focus:border-[#1D4ED8] focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#1D4ED8]/25 disabled:opacity-50"
                 />
               </div>
             )}
@@ -206,7 +208,7 @@ export default function LoginPage() {
             {error && (
               <div
                 role="alert"
-                className="flex items-start gap-2 rounded-lg border border-[#EF4444]/30 bg-[#EF4444]/10 px-3 py-2 text-xs text-[#EF4444]"
+                className="flex items-start gap-2 rounded-lg border border-[#FECACA] bg-[#FEF2F2] px-3 py-2 text-xs text-[#B91C1C]"
               >
                 <AlertTriangleIcon className="mt-0.5 h-4 w-4 shrink-0" />
                 <span>{error}</span>
@@ -214,7 +216,7 @@ export default function LoginPage() {
             )}
 
             {magicLinkSent && (
-              <div className="flex items-start gap-2 rounded-lg border border-[#10B981]/30 bg-[#10B981]/10 px-3 py-2 text-xs text-[#10B981]">
+              <div className="flex items-start gap-2 rounded-lg border border-[#99F6E4] bg-[#F0FDFA] px-3 py-2 text-xs text-[#0F766E]">
                 <CheckIcon className="mt-0.5 h-4 w-4 shrink-0" />
                 <span>
                   Magic link sent to <strong>{email}</strong>. Check your inbox
@@ -226,7 +228,7 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={IS_DEMO_MODE || loading}
-              className="flex min-h-[44px] w-full items-center justify-center rounded-lg bg-[#10B981] px-4 py-2.5 text-sm font-semibold text-[#09090B] transition-colors hover:bg-[#34D399] disabled:cursor-not-allowed disabled:opacity-45"
+              className="flex min-h-[44px] w-full items-center justify-center rounded-lg bg-[#1D4ED8] px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#1E40AF] disabled:cursor-not-allowed disabled:opacity-45"
             >
               {loading
                 ? "Signing in..."
@@ -240,7 +242,7 @@ export default function LoginPage() {
         <div className="text-center">
           <Link
             href="/"
-            className="text-xs font-medium text-[#A1A1AA] hover:text-[#F4F4F5]"
+            className="text-xs font-medium text-[#575652] hover:text-[#141413]"
           >
             &larr; Back to Proposal Studio
           </Link>

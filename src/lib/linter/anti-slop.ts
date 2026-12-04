@@ -39,6 +39,29 @@ const BANNED_UPWORK_PHRASES: readonly string[] = [
   "dear hiring manager",
   "in today's fast-paced",
   "in conclusion, i am confident",
+  "i can help with that",
+  "i'd love to help",
+  "i would love to help",
+  "hi, my name is",
+  "years of experience",
+];
+
+const EXTERNAL_CONTACT_PATTERNS: ReadonlyArray<{
+  label: string;
+  regex: RegExp;
+}> = [
+  {
+    label: "External booking/meeting link",
+    regex: /\b(?:https?:\/\/)?(?:www\.)?(?:calendly\.com|zoom\.us|meet\.google\.com|cal\.com|wa\.me|t\.me)\S*/i,
+  },
+  {
+    label: "External email address",
+    regex: /\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/i,
+  },
+  {
+    label: "Off-platform contact mention",
+    regex: /\b(?:whatsapp|telegram)\s*(?:me|at|:)\b/i,
+  },
 ];
 
 const NOT_JUST_ITS_REGEX = /\bit['’]?s not just\b[^.!?\n]{1,100}\bit['’]?s\b/gi;
@@ -325,6 +348,20 @@ function runSecretKeywordCheck(
   }
 }
 
+function runTosSafetyScan(text: string, issues: LintIssue[]): void {
+  for (const { label, regex } of EXTERNAL_CONTACT_PATTERNS) {
+    const match = text.match(regex);
+    if (match) {
+      issues.push({
+        gate: "tos_safety",
+        severity: "error",
+        message: `${label} detected ("${match[0]}"). Keep calls on Upwork's built-in calendar to avoid account suspension.`,
+        snippet: match[0],
+      });
+    }
+  }
+}
+
 function runLengthCheck(
   wordCount: number,
   minWords: number,
@@ -355,6 +392,7 @@ export function lintProposal(text: string, options: LintOptions): LintReport {
   const bannedMatches = runBannedScan(text, options.secretKeyword, issues);
   const rhythm = runReadabilityRhythm(text, issues);
   runSecretKeywordCheck(text, options.secretKeyword, issues);
+  runTosSafetyScan(text, issues);
 
   const wordCount = countWords(text);
   runLengthCheck(wordCount, minWords, maxWords, issues);

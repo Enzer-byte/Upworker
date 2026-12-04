@@ -95,3 +95,55 @@ Every proposal must pass the two-pass pipeline before submission:
 - **Concrete Verbs:** Replace abstract filler (*utilize, facilitate, implement, drive*) with observable actions (*audit, fix, wire, segment, clean, test, ship*).
 - **Zero Template Scaffolding:** Ban *"It's not just X, it's Y"*, forced rule-of-three lists, and robotic summary closers (*"In conclusion, I am confident..."*).
 - **Zero Banned Patterns:** `0 / 17` banned AI patterns surviving before final output.
+
+---
+
+## 6. High-Converting Proposal & Pipeline Execution Rules (Speed, ToS & Follow-Up)
+
+### 6.1 The 5-Part "Keep It Short" Proposal Formula
+Clients scan dozens of proposals in seconds. Line 1 acts as the preview title in the Upwork inbox — never waste it on greetings or self-introductions.
+
+1. **Their problem in their words (Line 1 Hook):** Mirror the client's specific situation or bottleneck immediately.
+2. **One line: how you'd solve it:** State the concrete fix directly (never *"I can help with that"* or *"I'd love to help"*).
+3. **One proof point:** Drop one matched, verified result.
+4. **A question that shows you read the post:** Ask one sharp, post-specific question that proves you actually read their brief.
+5. **Next step — 15-min Upwork call:** Propose a low-friction 15-minute call via Upwork's built-in calendar.
+
+### 6.2 The Swap Test & Zero-Thinking Rule
+- **Swap Test:** If you can swap your client's industry, stack, or problem out and paste the same sentence into 50 other job posts (*"Hi, my name is..."*, *"I have X years of experience"*, *"I can help with that"*), **delete it immediately**.
+- **Zero Thinking:** Never ask the client to do mental work (*"What time works for you?"*, *"Let me know your thoughts"*). Give one frictionless next step (e.g., *"Open to a 15-min call on Upwork's built-in calendar to map this out?"*).
+
+### 6.3 Speed-to-Bid & Job Selection (15-Minute Rule / 6-Hour Cut-Off)
+- **15-Minute Rule:** Aim to apply within **15 minutes** of job posting while the client is still actively reviewing incoming bids.
+- **6-Hour Cut-Off & Crowded Posts:** Avoid spraying Connects on listings that are **6+ hours old** or already have **20+ / 50+ proposals** — late bids get buried in Upwork's hidden/archived pile.
+
+### 6.4 Upwork ToS Safety (Zero Off-Platform Contact Before Contract)
+- **NEVER** include external booking links (`calendly.com`, `cal.com`), external meeting links (`zoom.us`, `meet.google.com`), email addresses, phone numbers, WhatsApp, or Telegram handles in proposals or pre-contract messages.
+- Always schedule calls using **Upwork's built-in calendar / Zoom integration** inside the Upwork chat room.
+
+### 6.5 Client Reply & Follow-Up Cadence
+- **Answer & Pivot (First Reply):** When a client messages back with questions, answer **each question individually** and clearly, then **pivot** directly to a 15-minute Upwork call.
+- **3-Day Follow-Up Rule (Silent Leads):**
+  - **Day 1:** Light value check-in or clarifying note.
+  - **Day 2:** Brief bump referencing the specific bottleneck.
+  - **Day 3:** Direct pattern-interrupt close: *"Should I stop contacting you about this?"*
+- **6-Month Lead Rule:** Track past interviewed or high-fit leads and re-contact them every **6 months** with a brief check-in.
+- **Feedback Mandatory:** Only contracts with closed client feedback meaningfully boost Upwork search ranking — politely ask satisfied clients to close the contract and leave a review once deliverables ship.
+
+---
+
+## 7. Profile & Portfolio Optimization (Non-Loom Conversion Engine)
+
+### 7.1 Search-Engine Profile Architecture
+- **One Primary Keyword Phrase:** Upwork is a search engine first, resume second. Choose one exact commercial phrase (e.g., *"Klaviyo email marketing expert for Shopify brands"*) and reinforce it across your **Title**, **Overview**, **Project Catalog**, **Consultations**, and **Skills**.
+- **Outcome-Driven Opening 2 Lines:** Never start your profile overview with *"I am an experienced X with 5 years of experience."* Lead with who you help, the commercial outcome, and the mechanism.
+- **20-Project Catalog Indexing:** Fill out all **20** Project Catalog slots with targeted variations of your core service, embedding your primary keyword in every title, overview, and specification.
+- **Consultation Builder Indexing:** Fill out every field in the 1-on-1 Consultation setup (areas of expertise + custom keywords) so Upwork indexes them in search.
+
+### 7.2 High-Converting Portfolio & Case Study Structure
+- **4-Part Proof Format:** Every portfolio item should answer: (1) What was the problem? (2) Why did it matter? (3) What did you do? (4) What changed afterward?
+- **Visual Process Roadmaps:** Show your workflow on a clean visual canvas (e.g., welcome flow triggers, delays, and conditional splits) to remove buyer risk.
+- **Speculative / Teardown Work:** Create mock deliverables for recognizable brands to prove craft even before collecting dozens of platform reviews.
+- **Targeted Proposal Attachments:** Attach only **1–2** of your most relevant portfolio items or case studies per proposal.
+
+

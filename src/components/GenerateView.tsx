@@ -70,17 +70,17 @@ const VERDICT_STYLES: Record<
   bid: {
     label: "BID",
     badgeClass:
-      "border-[#10B981]/35 bg-[#10B981]/15 text-[#10B981]",
+      "border-[#99F6E4] bg-[#F0FDFA] text-[#0F766E]",
   },
   cautious: {
     label: "CAUTIOUS",
     badgeClass:
-      "border-[#F59E0B]/35 bg-[#F59E0B]/15 text-[#F59E0B]",
+      "border-[#FDE68A] bg-[#FFFBEB] text-[#B45309]",
   },
   skip: {
     label: "SKIP",
     badgeClass:
-      "border-[#EF4444]/35 bg-[#EF4444]/15 text-[#EF4444]",
+      "border-[#FECACA] bg-[#FEF2F2] text-[#B91C1C]",
   },
 };
 
@@ -247,12 +247,12 @@ export function GenerateView({
 
   const fitScoreColor =
     !proposal
-      ? "text-[#F4F4F5]"
+      ? "text-[#141413]"
       : proposal.analysis.fitScore >= 75
-        ? "text-[#10B981]"
+        ? "text-[#0F766E]"
         : proposal.analysis.fitScore >= 50
-          ? "text-[#F59E0B]"
-          : "text-[#EF4444]";
+          ? "text-[#B45309]"
+          : "text-[#B91C1C]";
 
   const verdictStyle = proposal
     ? VERDICT_STYLES[proposal.analysis.connectsVerdict]
@@ -268,24 +268,24 @@ export function GenerateView({
       <div className="space-y-4 lg:col-span-5">
         <section
           aria-label="Job Brief Input"
-          className="rounded-xl border border-white/[0.08] bg-[#111114] p-4 sm:p-5"
+          className="rounded-xl border border-[#E5E3DC] bg-white p-5 sm:p-6"
         >
           <form onSubmit={handleSubmit} className="space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap items-start justify-between gap-2">
               <div>
-                <h2 className="text-sm font-semibold tracking-tight text-[#F4F4F5] sm:text-base">
+                <h2 className="font-serif text-2xl tracking-tight text-[#141413]">
                   Job Brief Paste Dock
                 </h2>
-                <p className="text-xs text-[#A1A1AA]">
+                <p className="mt-0.5 text-xs text-[#575652]">
                   Paste the Upwork brief to run trap scan, proof lock, and rhythm lint.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={handleLoadSample}
-                className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#18181B] px-3 py-1.5 text-xs font-medium text-[#F4F4F5] transition-colors hover:border-white/[0.16]"
+                className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border border-[#E5E3DC] bg-[#F9F8F6] px-3 py-1.5 text-xs font-medium text-[#141413] transition-colors hover:border-[#D4D1C8] hover:bg-[#F2F0EB]"
               >
-                <SparklesIcon className="h-3.5 w-3.5 text-[#10B981]" />
+                <SparklesIcon className="h-3.5 w-3.5 text-[#1D4ED8]" />
                 Load Sample Job
               </button>
             </div>
@@ -300,32 +300,32 @@ export function GenerateView({
                 onChange={(e) => setRawJobText(e.target.value)}
                 placeholder="Paste the Upwork job description, deliverables, and any screening instructions..."
                 rows={8}
-                className="w-full min-h-[190px] resize-y rounded-lg border border-white/[0.08] bg-[#09090B] px-3.5 py-3 text-sm leading-relaxed text-[#F4F4F5] placeholder:text-[#71717A] focus:border-[#10B981]/60 focus:outline-none focus:ring-1 focus:ring-[#10B981]/40"
+                className="min-h-[190px] w-full resize-y rounded-lg border border-[#E5E3DC] bg-[#F9F8F6] px-3.5 py-3 text-sm leading-relaxed text-[#141413] placeholder:text-[#8C8A82] focus:border-[#1D4ED8] focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#1D4ED8]/25"
               />
             </div>
 
             {/* Collapsible Job URL & Screening Questions */}
-            <div className="rounded-lg border border-white/[0.08] bg-[#18181B]/70">
+            <div className="rounded-lg border border-[#E5E3DC] bg-[#F9F8F6]">
               <button
                 type="button"
                 onClick={() => setShowOptionalInputs((v) => !v)}
                 aria-expanded={showOptionalInputs}
-                className="flex min-h-[42px] w-full items-center justify-between px-3.5 py-2 text-left text-xs font-medium text-[#A1A1AA] transition-colors hover:text-[#F4F4F5]"
+                className="flex min-h-[42px] w-full items-center justify-between px-3.5 py-2 text-left text-xs font-medium text-[#575652] transition-colors hover:text-[#141413]"
               >
                 <span>Job URL &amp; Screening Questions (optional)</span>
                 <ChevronDownIcon
-                  className={`h-4 w-4 text-[#71717A] transition-transform ${
+                  className={`h-4 w-4 text-[#8C8A82] transition-transform ${
                     showOptionalInputs ? "rotate-180" : ""
                   }`}
                 />
               </button>
 
               {showOptionalInputs && (
-                <div className="space-y-3 border-t border-white/[0.08] p-3.5">
+                <div className="space-y-3 border-t border-[#E5E3DC] p-3.5">
                   <div>
                     <label
                       htmlFor="job-url-input"
-                      className="mb-1 block text-xs font-medium text-[#A1A1AA]"
+                      className="mb-1 block text-xs font-medium text-[#575652]"
                     >
                       Upwork Job URL
                     </label>
@@ -335,13 +335,13 @@ export function GenerateView({
                       value={jobUrl}
                       onChange={(e) => setJobUrl(e.target.value)}
                       placeholder="https://www.upwork.com/jobs/..."
-                      className="min-h-[38px] w-full rounded-md border border-white/[0.08] bg-[#09090B] px-3 py-1.5 text-sm text-[#F4F4F5] placeholder:text-[#71717A] focus:border-[#10B981]/60 focus:outline-none focus:ring-1 focus:ring-[#10B981]/40"
+                      className="min-h-[38px] w-full rounded-md border border-[#E5E3DC] bg-white px-3 py-1.5 text-sm text-[#141413] placeholder:text-[#8C8A82] focus:border-[#1D4ED8] focus:outline-none focus:ring-1 focus:ring-[#1D4ED8]/25"
                     />
                   </div>
                   <div>
                     <label
                       htmlFor="screening-questions-input"
-                      className="mb-1 block text-xs font-medium text-[#A1A1AA]"
+                      className="mb-1 block text-xs font-medium text-[#575652]"
                     >
                       Screening Questions
                     </label>
@@ -351,7 +351,7 @@ export function GenerateView({
                       onChange={(e) => setScreeningQuestions(e.target.value)}
                       placeholder="Paste client screening questions (one per line)..."
                       rows={3}
-                      className="w-full resize-y rounded-md border border-white/[0.08] bg-[#09090B] px-3 py-2 text-sm text-[#F4F4F5] placeholder:text-[#71717A] focus:border-[#10B981]/60 focus:outline-none focus:ring-1 focus:ring-[#10B981]/40"
+                      className="w-full resize-y rounded-md border border-[#E5E3DC] bg-white px-3 py-2 text-sm text-[#141413] placeholder:text-[#8C8A82] focus:border-[#1D4ED8] focus:outline-none focus:ring-1 focus:ring-[#1D4ED8]/25"
                     />
                   </div>
                 </div>
@@ -361,7 +361,7 @@ export function GenerateView({
             {error && (
               <div
                 role="alert"
-                className="flex items-start gap-2 rounded-lg border border-[#EF4444]/30 bg-[#EF4444]/10 px-3.5 py-2.5 text-xs text-[#EF4444]"
+                className="flex items-start gap-2 rounded-lg border border-[#FECACA] bg-[#FEF2F2] px-3.5 py-2.5 text-xs text-[#B91C1C]"
               >
                 <AlertTriangleIcon className="mt-0.5 h-4 w-4 shrink-0" />
                 <span>{error}</span>
@@ -371,7 +371,7 @@ export function GenerateView({
             <button
               type="submit"
               disabled={!rawJobText.trim() || isGenerating}
-              className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-[#10B981] px-4 py-2.5 text-sm font-semibold text-[#09090B] transition-colors hover:bg-[#34D399] disabled:cursor-not-allowed disabled:opacity-45"
+              className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-[#1D4ED8] px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#1E40AF] disabled:cursor-not-allowed disabled:opacity-45"
             >
               {isGenerating ? (
                 <>
@@ -391,13 +391,13 @@ export function GenerateView({
         {/* Live 4-Stage Pipeline Stepper */}
         <section
           aria-label="Generation Pipeline"
-          className="rounded-xl border border-white/[0.08] bg-[#111114] p-4"
+          className="rounded-xl border border-[#E5E3DC] bg-white p-4"
         >
           <div className="mb-3 flex items-center justify-between">
-            <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#A1A1AA]">
+            <span className="font-mono text-[11px] font-semibold text-[#575652]">
               4-Stage Pipeline
             </span>
-            <span className="font-mono text-[11px] text-[#71717A]">
+            <span className="font-mono text-[11px] text-[#8C8A82]">
               {isGenerating
                 ? "Executing..."
                 : proposal
@@ -417,19 +417,19 @@ export function GenerateView({
                   key={stage.id}
                   className={`flex items-center gap-2.5 rounded-lg border px-3 py-2 transition-colors ${
                     isCurrent
-                      ? "border-[#10B981]/50 bg-[#10B981]/10"
+                      ? "border-[#BFDBFE] bg-[#EFF6FF]"
                       : isDone || isPassed
-                        ? "border-[#10B981]/25 bg-[#18181B]"
-                        : "border-white/[0.06] bg-[#09090B]"
+                        ? "border-[#99F6E4] bg-[#F0FDFA]"
+                        : "border-[#E5E3DC] bg-[#F9F8F6]"
                   }`}
                 >
                   <div
                     className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full font-mono text-[10px] font-bold ${
                       isDone || isPassed
-                        ? "bg-[#10B981]/20 text-[#10B981]"
+                        ? "bg-[#0F766E]/15 text-[#0F766E]"
                         : isCurrent
-                          ? "bg-[#10B981] text-[#09090B]"
-                          : "bg-[#18181B] text-[#71717A]"
+                          ? "bg-[#1D4ED8] text-white"
+                          : "bg-[#E5E3DC] text-[#575652]"
                     }`}
                   >
                     {isDone || isPassed ? (
@@ -444,13 +444,13 @@ export function GenerateView({
                     <div
                       className={`truncate text-xs font-semibold ${
                         isDone || isCurrent || isPassed
-                          ? "text-[#F4F4F5]"
-                          : "text-[#A1A1AA]"
+                          ? "text-[#141413]"
+                          : "text-[#575652]"
                       }`}
                     >
                       {stage.id}. {stage.label}
                     </div>
-                    <div className="truncate text-[10px] text-[#71717A]">
+                    <div className="truncate text-[10px] text-[#8C8A82]">
                       {stage.detail}
                     </div>
                   </div>
@@ -467,39 +467,39 @@ export function GenerateView({
         className="space-y-4 lg:col-span-7"
       >
         {!proposal ? (
-          <div className="rounded-xl border border-dashed border-white/[0.12] bg-[#111114]/70 p-6 sm:p-8">
+          <div className="rounded-xl border border-dashed border-[#D4D1C8] bg-white p-6 sm:p-8">
             <div className="max-w-lg space-y-3">
-              <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#10B981]">
+              <p className="font-mono text-[11px] font-medium text-[#1D4ED8]">
                 Studio Standby
               </p>
-              <h3 className="text-lg font-semibold tracking-tight text-[#F4F4F5]">
+              <h3 className="font-serif text-2xl tracking-tight text-[#141413]">
                 Paste an Upwork job brief or load the sample Klaviyo brief.
               </h3>
-              <p className="text-sm leading-relaxed text-[#A1A1AA]">
+              <p className="text-sm leading-relaxed text-[#575652]">
                 Every brief runs through deterministic triage, proof-vault locking, and live sentence rhythm telemetry before you copy.
               </p>
               <div className="grid grid-cols-1 gap-2.5 pt-2 sm:grid-cols-3">
-                <div className="rounded-lg border border-white/[0.08] bg-[#18181B] p-3">
-                  <div className="font-mono text-[11px] font-semibold text-[#10B981]">
+                <div className="rounded-lg border border-[#E5E3DC] bg-[#F9F8F6] p-3">
+                  <div className="font-mono text-[11px] font-semibold text-[#1D4ED8]">
                     01 · Trap Radar
                   </div>
-                  <p className="mt-1 text-xs text-[#A1A1AA]">
+                  <p className="mt-1 text-xs text-[#575652]">
                     Flags secret keywords, prompt injections, and connects ROI.
                   </p>
                 </div>
-                <div className="rounded-lg border border-white/[0.08] bg-[#18181B] p-3">
-                  <div className="font-mono text-[11px] font-semibold text-[#10B981]">
+                <div className="rounded-lg border border-[#E5E3DC] bg-[#F9F8F6] p-3">
+                  <div className="font-mono text-[11px] font-semibold text-[#0F766E]">
                     02 · Proof Lock
                   </div>
-                  <p className="mt-1 text-xs text-[#A1A1AA]">
+                  <p className="mt-1 text-xs text-[#575652]">
                     Binds exact verified metrics without hallucinating numbers.
                   </p>
                 </div>
-                <div className="rounded-lg border border-white/[0.08] bg-[#18181B] p-3">
-                  <div className="font-mono text-[11px] font-semibold text-[#10B981]">
+                <div className="rounded-lg border border-[#E5E3DC] bg-[#F9F8F6] p-3">
+                  <div className="font-mono text-[11px] font-semibold text-[#141413]">
                     03 · Rhythm Gate
                   </div>
-                  <p className="mt-1 text-xs text-[#A1A1AA]">
+                  <p className="mt-1 text-xs text-[#575652]">
                     Live sentence-length bar chart, 100–200w target, zero AI clichés.
                   </p>
                 </div>
@@ -509,41 +509,43 @@ export function GenerateView({
         ) : (
           <>
             {/* Triage & Trap Radar Card */}
-            <div className="rounded-xl border border-white/[0.08] bg-[#111114] p-4 sm:p-5">
+            <div className="rounded-xl border border-[#E5E3DC] bg-white p-5">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="text-xs font-medium text-[#A1A1AA]">
+                    <span className="text-xs font-medium text-[#575652]">
                       {proposal.analysis.clientVertical}
                     </span>
                     {proposal.analysis.detectedEsps.map((esp) => (
                       <span
                         key={esp}
-                        className="rounded border border-white/[0.08] bg-[#18181B] px-2 py-0.5 font-mono text-[11px] font-medium text-[#F4F4F5]"
+                        className="rounded border border-[#E5E3DC] bg-[#F2F0EB] px-2 py-0.5 font-mono text-[11px] font-medium text-[#141413]"
                       >
                         {esp}
                       </span>
                     ))}
                   </div>
-                  <h3 className="mt-1.5 text-base font-semibold tracking-tight text-[#F4F4F5]">
+                  <h3 className="mt-1.5 font-serif text-xl tracking-tight text-[#141413] sm:text-2xl">
                     {proposal.analysis.jobTitle || proposal.jobTitle}
                   </h3>
-                  <p className="mt-1 text-xs leading-relaxed text-[#A1A1AA]">
+                  <p className="mt-1 text-xs leading-relaxed text-[#575652]">
                     {proposal.analysis.verdictReason}
                   </p>
                 </div>
 
                 {/* Fit Score + Verdict */}
-                <div className="flex shrink-0 items-center gap-3 rounded-lg border border-white/[0.08] bg-[#18181B] px-3.5 py-2.5">
+                <div className="flex shrink-0 items-center gap-3 rounded-lg border border-[#E5E3DC] bg-[#F9F8F6] px-3.5 py-2.5">
                   <div className="text-right">
-                    <div className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#71717A]">
+                    <div className="font-mono text-[10px] font-medium text-[#8C8A82]">
                       Fit Score
                     </div>
                     <div
-                      className={`font-mono text-2xl font-bold tabular-nums leading-none ${fitScoreColor}`}
+                      className={`font-serif text-3xl tabular-nums leading-none ${fitScoreColor}`}
                     >
                       {proposal.analysis.fitScore}
-                      <span className="text-xs font-normal text-[#71717A]">/100</span>
+                      <span className="font-mono text-xs font-normal text-[#8C8A82]">
+                        /100
+                      </span>
                     </div>
                   </div>
                   {verdictStyle && (
@@ -560,17 +562,17 @@ export function GenerateView({
               {hasTraps && (
                 <div
                   role="alert"
-                  className="mt-3.5 rounded-lg border border-[#EF4444]/30 bg-[#EF4444]/10 p-3.5"
+                  className="mt-3.5 rounded-lg border border-[#FECACA] bg-[#FEF2F2] p-3.5"
                 >
                   <div className="flex items-start gap-2.5">
-                    <AlertTriangleIcon className="mt-0.5 h-4 w-4 shrink-0 text-[#EF4444]" />
+                    <AlertTriangleIcon className="mt-0.5 h-4 w-4 shrink-0 text-[#B91C1C]" />
                     <div className="min-w-0 flex-1 space-y-2">
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="font-mono text-xs font-semibold text-[#EF4444]">
+                        <span className="font-mono text-xs font-semibold text-[#B91C1C]">
                           Trap &amp; Prompt-Injection Radar
                         </span>
                         {proposal.analysis.secretKeyword && (
-                          <span className="inline-flex items-center rounded border border-[#F59E0B]/40 bg-[#F59E0B]/15 px-2 py-0.5 font-mono text-[11px] font-semibold text-[#F59E0B]">
+                          <span className="inline-flex items-center rounded border border-[#FDE68A] bg-[#FFFBEB] px-2 py-0.5 font-mono text-[11px] font-semibold text-[#B45309]">
                             Keyword: {proposal.analysis.secretKeyword}
                           </span>
                         )}
@@ -581,32 +583,32 @@ export function GenerateView({
                           {proposal.analysis.trapAlerts.map((alert, idx) => (
                             <li
                               key={`${alert.kind}-${idx}`}
-                              className="rounded-md border border-white/[0.08] bg-[#09090B]/80 px-3 py-2 text-xs"
+                              className="rounded-md border border-[#FECACA] bg-white px-3 py-2 text-xs"
                             >
                               <div className="flex flex-wrap items-center gap-2">
                                 <span
                                   className={`font-mono text-[10px] font-bold uppercase ${
                                     alert.severity === "critical"
-                                      ? "text-[#EF4444]"
+                                      ? "text-[#B91C1C]"
                                       : alert.severity === "warning"
-                                        ? "text-[#F59E0B]"
-                                        : "text-[#10B981]"
+                                        ? "text-[#B45309]"
+                                        : "text-[#0F766E]"
                                   }`}
                                 >
                                   {alert.kind.replace("_", " ")}
                                 </span>
-                                <code className="rounded bg-[#18181B] px-1.5 py-0.5 font-mono text-[11px] text-[#F4F4F5]">
+                                <code className="rounded bg-[#F2F0EB] px-1.5 py-0.5 font-mono text-[11px] text-[#141413]">
                                   {alert.detectedText}
                                 </code>
                               </div>
-                              <p className="mt-1 text-[#A1A1AA]">
+                              <p className="mt-1 text-[#575652]">
                                 {alert.instruction}
                               </p>
                             </li>
                           ))}
                         </ul>
                       ) : (
-                        <p className="text-xs text-[#A1A1AA]">
+                        <p className="text-xs text-[#575652]">
                           Secret keyword detected and locked into your proposal opener.
                         </p>
                       )}
@@ -617,25 +619,25 @@ export function GenerateView({
 
               {/* Matched Proof Chips */}
               {proposal.proofMatches.length > 0 && (
-                <div className="mt-3.5 border-t border-white/[0.08] pt-3.5">
-                  <div className="mb-2 flex items-center gap-1.5 font-mono text-[11px] font-medium text-[#A1A1AA]">
-                    <ShieldCheckIcon className="h-3.5 w-3.5 text-[#10B981]" />
+                <div className="mt-3.5 border-t border-[#E5E3DC] pt-3.5">
+                  <div className="mb-2 flex items-center gap-1.5 font-mono text-[11px] font-medium text-[#575652]">
+                    <ShieldCheckIcon className="h-3.5 w-3.5 text-[#0F766E]" />
                     <span>Matched &amp; Locked Proof</span>
                   </div>
                   <div className="flex flex-wrap gap-2">
                     {proposal.proofMatches.map((proof) => (
                       <div
                         key={proof.id}
-                        className="rounded-lg border border-[#10B981]/25 bg-[#18181B] px-2.5 py-1.5 text-xs"
+                        className="rounded-lg border border-[#99F6E4] bg-[#F0FDFA] px-2.5 py-1.5 text-xs"
                       >
-                        <div className="flex items-center gap-1.5 font-semibold text-[#10B981]">
+                        <div className="flex items-center gap-1.5 font-semibold text-[#0F766E]">
                           <span>{proof.clientOrBrand}</span>
-                          <span className="font-mono text-[10px] font-normal text-[#71717A]">
+                          <span className="font-mono text-[10px] font-normal text-[#575652]">
                             · {proof.esp}
                           </span>
                         </div>
                         {proof.lockedFacts.length > 0 && (
-                          <div className="mt-0.5 font-mono text-[11px] text-[#F4F4F5]">
+                          <div className="mt-0.5 font-mono text-[11px] text-[#141413]">
                             {proof.lockedFacts.slice(0, 2).join(" · ")}
                           </div>
                         )}
@@ -648,14 +650,14 @@ export function GenerateView({
 
             {/* Proposal Studio: 3-Angle Tabs, Mobile Feed Preview, Rhythm Chart, Editor */}
             {activeAngle && (
-              <div className="rounded-xl border border-white/[0.08] bg-[#111114]">
+              <div className="rounded-xl border border-[#E5E3DC] bg-white">
                 {/* 3-Angle Segmented Tabs + 60s Loom Script Toggle */}
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] px-3 py-2.5 sm:px-4">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E3DC] px-3.5 py-2.5 sm:px-4">
                   <div className="flex flex-wrap items-center gap-2">
                     <div
                       role="tablist"
                       aria-label="Proposal Angles"
-                      className="flex flex-wrap gap-1 rounded-lg border border-white/[0.08] bg-[#09090B] p-1"
+                      className="flex flex-wrap gap-1 rounded-lg border border-[#E5E3DC] bg-[#F2F0EB] p-1"
                     >
                       {proposal.angles.map((angle, idx) => {
                         const isSelected = idx === proposal.activeAngleIndex;
@@ -666,10 +668,10 @@ export function GenerateView({
                             type="button"
                             aria-selected={isSelected}
                             onClick={() => onSelectAngle(idx)}
-                            className={`min-h-[34px] rounded-md px-3 py-1 text-xs font-semibold transition-colors ${
+                            className={`min-h-[34px] rounded-md px-3 py-1 text-xs font-medium transition-colors ${
                               isSelected
-                                ? "bg-[#18181B] text-[#F4F4F5] ring-1 ring-white/[0.12]"
-                                : "text-[#A1A1AA] hover:text-[#F4F4F5]"
+                                ? "border border-[#D4D1C8] bg-white text-[#141413] shadow-2xs"
+                                : "border border-transparent text-[#575652] hover:text-[#141413]"
                             }`}
                           >
                             {angle.label}
@@ -682,25 +684,25 @@ export function GenerateView({
                       type="button"
                       aria-expanded={showLoomScript}
                       onClick={() => setShowLoomScript((v) => !v)}
-                      className={`inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-semibold transition-colors ${
+                      className={`inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-medium transition-colors ${
                         showLoomScript
-                          ? "border-[#10B981]/40 bg-[#10B981]/15 text-[#10B981]"
+                          ? "border-[#BFDBFE] bg-[#EFF6FF] text-[#1D4ED8]"
                           : proposal.analysis.loomRequested
-                            ? "border-[#F59E0B]/40 bg-[#F59E0B]/10 text-[#F59E0B] hover:border-[#F59E0B]/60"
-                            : "border-white/[0.08] bg-[#09090B] text-[#A1A1AA] hover:border-white/[0.16] hover:text-[#F4F4F5]"
+                            ? "border-[#FDE68A] bg-[#FFFBEB] text-[#B45309] hover:border-[#F59E0B]/50"
+                            : "border-[#E5E3DC] bg-[#F9F8F6] text-[#575652] hover:border-[#D4D1C8] hover:text-[#141413]"
                       }`}
                     >
                       <VideoIcon className="h-3.5 w-3.5 shrink-0" />
                       <span>60s Loom Script</span>
                       {proposal.analysis.loomRequested && (
-                        <span className="rounded border border-[#F59E0B]/40 bg-[#F59E0B]/20 px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase text-[#F59E0B]">
+                        <span className="rounded border border-[#FDE68A] bg-white px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase text-[#B45309]">
                           Loom Requested
                         </span>
                       )}
                     </button>
                   </div>
 
-                  <span className="font-mono text-[11px] text-[#71717A]">
+                  <span className="font-mono text-[11px] text-[#8C8A82]">
                     {activeAngle.preset === "email_marketing"
                       ? "DTC Retention Voice"
                       : "Technical Voice"}
@@ -709,18 +711,18 @@ export function GenerateView({
 
                 {/* 60s Loom Script Panel */}
                 {showLoomScript && proposal.loomScript && (
-                  <div className="border-b border-white/[0.08] bg-[#09090B]/90 p-3.5 sm:p-4">
+                  <div className="border-b border-[#E5E3DC] bg-[#F9F8F6] p-4">
                     <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                       <div className="flex flex-wrap items-center gap-2">
-                        <VideoIcon className="h-4 w-4 text-[#10B981]" />
-                        <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[#F4F4F5]">
+                        <VideoIcon className="h-4 w-4 text-[#1D4ED8]" />
+                        <span className="font-serif text-base tracking-tight text-[#141413]">
                           60s Loom Script
                         </span>
-                        <span className="rounded bg-[#18181B] px-1.5 py-0.5 font-mono text-[10px] text-[#A1A1AA] tabular-nums">
+                        <span className="rounded border border-[#E5E3DC] bg-white px-1.5 py-0.5 font-mono text-[10px] text-[#575652] tabular-nums">
                           ~{proposal.loomScript.estimatedSeconds || 60}s
                         </span>
                         {proposal.analysis.loomRequested && (
-                          <span className="rounded border border-[#10B981]/35 bg-[#10B981]/15 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#10B981]">
+                          <span className="rounded border border-[#FDE68A] bg-[#FFFBEB] px-2 py-0.5 font-mono text-[10px] font-semibold text-[#B45309]">
                             Loom Requested
                           </span>
                         )}
@@ -736,16 +738,16 @@ export function GenerateView({
                           ].join("\n\n");
                           void handleCopy(formatted, `loom-${proposal.id}`);
                         }}
-                        className="inline-flex min-h-[32px] items-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#18181B] px-2.5 py-1 text-xs font-semibold text-[#F4F4F5] transition-colors hover:border-[#10B981]/50"
+                        className="inline-flex min-h-[32px] items-center gap-1.5 rounded-lg border border-[#E5E3DC] bg-white px-2.5 py-1 text-xs font-medium text-[#141413] transition-colors hover:border-[#D4D1C8]"
                       >
                         {copiedId === `loom-${proposal.id}` ? (
                           <>
-                            <CheckIcon className="h-3.5 w-3.5 text-[#10B981]" />
+                            <CheckIcon className="h-3.5 w-3.5 text-[#0F766E]" />
                             <span>Copied</span>
                           </>
                         ) : (
                           <>
-                            <CopyIcon className="h-3.5 w-3.5 text-[#10B981]" />
+                            <CopyIcon className="h-3.5 w-3.5 text-[#1D4ED8]" />
                             <span>Copy Loom Script</span>
                           </>
                         )}
@@ -755,22 +757,22 @@ export function GenerateView({
                     <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                       {(
                         [
-                          ["0–10s Hook", proposal.loomScript.hook, "text-[#10B981]"],
-                          ["10–30s Leak", proposal.loomScript.leak, "text-[#F59E0B]"],
-                          ["30–45s Proof", proposal.loomScript.proof, "text-[#10B981]"],
-                          ["45–60s CTA", proposal.loomScript.cta, "text-[#F4F4F5]"],
+                          ["0–10s Hook", proposal.loomScript.hook, "text-[#1D4ED8]"],
+                          ["10–30s Leak", proposal.loomScript.leak, "text-[#B45309]"],
+                          ["30–45s Proof", proposal.loomScript.proof, "text-[#0F766E]"],
+                          ["45–60s CTA", proposal.loomScript.cta, "text-[#141413]"],
                         ] as const
                       ).map(([beatLabel, beatText, accentClass]) => (
                         <div
                           key={beatLabel}
-                          className="rounded-lg border border-white/[0.08] bg-[#111114] p-3"
+                          className="rounded-lg border border-[#E5E3DC] bg-white p-3"
                         >
                           <div
                             className={`font-mono text-[11px] font-semibold uppercase tracking-wider ${accentClass}`}
                           >
                             {beatLabel}
                           </div>
-                          <p className="mt-1 text-xs leading-relaxed text-[#F4F4F5]">
+                          <p className="mt-1 text-xs leading-relaxed text-[#575652]">
                             {beatText}
                           </p>
                         </div>
@@ -780,24 +782,24 @@ export function GenerateView({
                 )}
 
                 {/* 2-Line Mobile Preview Simulator */}
-                <div className="border-b border-white/[0.08] bg-[#09090B]/70 px-4 py-3">
+                <div className="border-b border-[#E5E3DC] bg-[#F9F8F6] px-4 py-3">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#10B981]">
+                    <span className="font-mono text-[10px] font-semibold text-[#1D4ED8]">
                       Upwork Feed 2-Line Preview
                     </span>
-                    <span className="font-mono text-[10px] text-[#71717A] tabular-nums">
+                    <span className="font-mono text-[10px] text-[#8C8A82] tabular-nums">
                       {liveHookPreview.length}/160 chars
                     </span>
                   </div>
-                  <div className="mt-1.5 rounded-md border border-white/[0.06] bg-[#18181B] px-3 py-2">
-                    <p className="line-clamp-2 text-xs leading-relaxed text-[#F4F4F5]">
+                  <div className="mt-1.5 rounded-md border border-[#E5E3DC] bg-white px-3 py-2">
+                    <p className="line-clamp-2 text-xs leading-relaxed text-[#141413]">
                       {liveHookPreview}
                     </p>
                   </div>
                 </div>
 
                 {/* Editor + Rhythm Chart + Telemetry */}
-                <div className="space-y-4 p-4">
+                <div className="space-y-4 p-4 sm:p-5">
                   <div>
                     <label
                       htmlFor={`proposal-body-${activeAngle.id}`}
@@ -812,32 +814,32 @@ export function GenerateView({
                         onEditBody(proposal.activeAngleIndex, e.target.value)
                       }
                       rows={10}
-                      className="w-full min-h-[220px] resize-y rounded-lg border border-white/[0.08] bg-[#09090B] p-3.5 text-sm leading-relaxed text-[#F4F4F5] placeholder:text-[#71717A] focus:border-[#10B981]/60 focus:outline-none focus:ring-1 focus:ring-[#10B981]/40"
+                      className="min-h-[220px] w-full resize-y rounded-lg border border-[#E5E3DC] bg-[#F9F8F6] p-3.5 text-sm leading-relaxed text-[#141413] placeholder:text-[#8C8A82] focus:border-[#1D4ED8] focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#1D4ED8]/25"
                     />
                   </div>
 
                   {/* Live Sentence Rhythm Bar Chart + Humanized Linter Telemetry */}
-                  <div className="rounded-lg border border-white/[0.08] bg-[#09090B] p-3.5">
+                  <div className="rounded-lg border border-[#E5E3DC] bg-[#F9F8F6] p-3.5">
                     <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
-                        <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#A1A1AA]">
+                        <span className="font-mono text-[11px] font-semibold text-[#575652]">
                           Sentence Rhythm
                         </span>
-                        <span className="rounded bg-[#18181B] px-1.5 py-0.5 font-mono text-[10px] text-[#71717A] tabular-nums">
+                        <span className="rounded border border-[#E5E3DC] bg-white px-1.5 py-0.5 font-mono text-[10px] text-[#8C8A82] tabular-nums">
                           {sentenceMetrics.length} sentences
                         </span>
                       </div>
-                      <div className="flex items-center gap-3 font-mono text-[10px] text-[#71717A]">
+                      <div className="flex items-center gap-3 font-mono text-[10px] text-[#8C8A82]">
                         <span className="inline-flex items-center gap-1">
-                          <span className="h-2 w-2 rounded-xs bg-[#10B981]" />
+                          <span className="h-2 w-2 rounded-xs bg-[#0F766E]" />
                           8–25w
                         </span>
                         <span className="inline-flex items-center gap-1">
-                          <span className="h-2 w-2 rounded-xs bg-[#71717A]" />
+                          <span className="h-2 w-2 rounded-xs bg-[#8C8A82]" />
                           &lt;8w
                         </span>
                         <span className="inline-flex items-center gap-1">
-                          <span className="h-2 w-2 rounded-xs bg-[#F59E0B]" />
+                          <span className="h-2 w-2 rounded-xs bg-[#B45309]" />
                           &gt;25w
                         </span>
                       </div>
@@ -846,10 +848,10 @@ export function GenerateView({
                     {/* Vertical Bar Chart */}
                     <div
                       aria-label="Sentence length distribution"
-                      className="flex h-16 items-end gap-1 rounded-md border border-white/[0.06] bg-[#111114] px-2.5 py-2"
+                      className="flex h-16 items-end gap-1 rounded-md border border-[#E5E3DC] bg-white px-2.5 py-2"
                     >
                       {sentenceMetrics.length === 0 ? (
-                        <span className="m-auto font-mono text-[11px] text-[#71717A]">
+                        <span className="m-auto font-mono text-[11px] text-[#8C8A82]">
                           No sentences detected
                         </span>
                       ) : (
@@ -860,12 +862,12 @@ export function GenerateView({
                           );
                           const barColor =
                             s.words > 32
-                              ? "bg-[#EF4444]"
+                              ? "bg-[#B91C1C]"
                               : s.words > 25
-                                ? "bg-[#F59E0B]"
+                                ? "bg-[#B45309]"
                                 : s.words >= 8
-                                  ? "bg-[#10B981]"
-                                  : "bg-[#71717A]";
+                                  ? "bg-[#0F766E]"
+                                  : "bg-[#8C8A82]";
                           return (
                             <div
                               key={s.index}
@@ -874,7 +876,7 @@ export function GenerateView({
                             >
                               <div
                                 style={{ height: `${heightPct}%` }}
-                                className={`w-full min-w-[4px] rounded-t-xs transition-all ${barColor} opacity-85 group-hover:opacity-100`}
+                                className={`w-full min-w-[4px] rounded-t-xs transition-[opacity,background-color] ${barColor} opacity-85 group-hover:opacity-100`}
                               />
                             </div>
                           );
@@ -918,14 +920,14 @@ export function GenerateView({
                     </div>
 
                     {activeAngle.lint.issues.length > 0 && (
-                      <ul className="mt-3 space-y-1.5 border-t border-white/[0.08] pt-3">
+                      <ul className="mt-3 space-y-1.5 border-t border-[#E5E3DC] pt-3">
                         {activeAngle.lint.issues.map((issue, idx) => (
                           <li
                             key={`${issue.gate}-${idx}`}
                             className={`flex items-start gap-2 text-xs ${
                               issue.severity === "error"
-                                ? "text-[#EF4444]"
-                                : "text-[#F59E0B]"
+                                ? "text-[#B91C1C]"
+                                : "text-[#B45309]"
                             }`}
                           >
                             <AlertTriangleIcon className="mt-0.5 h-3.5 w-3.5 shrink-0" />
@@ -939,52 +941,52 @@ export function GenerateView({
 
                 {/* Screening Question Answers Accordion */}
                 {activeAngle.screeningAnswers.length > 0 && (
-                  <div className="border-t border-white/[0.08]">
+                  <div className="border-t border-[#E5E3DC]">
                     <button
                       type="button"
                       onClick={() => setShowScreeningAnswers((v) => !v)}
                       aria-expanded={showScreeningAnswers}
-                      className="flex min-h-[44px] w-full items-center justify-between px-4 py-2.5 text-left text-xs font-semibold text-[#F4F4F5] hover:bg-[#18181B]/60"
+                      className="flex min-h-[44px] w-full items-center justify-between px-4 py-2.5 text-left text-xs font-semibold text-[#141413] transition-colors hover:bg-[#F9F8F6]"
                     >
                       <span>
                         Screening Question Answers ({activeAngle.screeningAnswers.length})
                       </span>
                       <ChevronDownIcon
-                        className={`h-4 w-4 text-[#71717A] transition-transform ${
+                        className={`h-4 w-4 text-[#8C8A82] transition-transform ${
                           showScreeningAnswers ? "rotate-180" : ""
                         }`}
                       />
                     </button>
                     {showScreeningAnswers && (
-                      <div className="space-y-3 border-t border-white/[0.08] bg-[#09090B]/50 p-4">
+                      <div className="space-y-3 border-t border-[#E5E3DC] bg-[#F9F8F6] p-4">
                         {activeAngle.screeningAnswers.map((qa, idx) => (
                           <div
                             key={idx}
-                            className="rounded-lg border border-white/[0.08] bg-[#18181B] p-3"
+                            className="rounded-lg border border-[#E5E3DC] bg-white p-3"
                           >
                             <div className="flex items-start justify-between gap-2">
-                              <p className="text-xs font-semibold text-[#F4F4F5]">
+                              <p className="text-xs font-semibold text-[#141413]">
                                 {qa.question}
                               </p>
                               <button
                                 type="button"
                                 onClick={() => handleCopy(qa.answer, `qa-${idx}`)}
-                                className="inline-flex min-h-[30px] shrink-0 items-center gap-1 rounded border border-white/[0.08] bg-[#111114] px-2 py-1 text-[11px] font-medium text-[#F4F4F5] transition-colors hover:border-white/[0.16]"
+                                className="inline-flex min-h-[30px] shrink-0 items-center gap-1 rounded border border-[#E5E3DC] bg-[#F9F8F6] px-2 py-1 text-[11px] font-medium text-[#141413] transition-colors hover:border-[#D4D1C8]"
                               >
                                 {copiedId === `qa-${idx}` ? (
                                   <>
-                                    <CheckIcon className="h-3 w-3 text-[#10B981]" />
+                                    <CheckIcon className="h-3 w-3 text-[#0F766E]" />
                                     Copied
                                   </>
                                 ) : (
                                   <>
-                                    <CopyIcon className="h-3 w-3 text-[#A1A1AA]" />
+                                    <CopyIcon className="h-3 w-3 text-[#575652]" />
                                     Copy
                                   </>
                                 )}
                               </button>
                             </div>
-                            <p className="mt-1.5 text-xs leading-relaxed text-[#A1A1AA]">
+                            <p className="mt-1.5 text-xs leading-relaxed text-[#575652]">
                               {qa.answer}
                             </p>
                           </div>
@@ -998,7 +1000,7 @@ export function GenerateView({
 
             {/* Desktop Floating Refinement & Action Dock */}
             {activeAngle && (
-              <div className="sticky bottom-4 z-20 hidden flex-wrap items-center justify-between gap-2.5 rounded-xl border border-white/[0.12] bg-[#18181B]/95 px-3.5 py-2.5 shadow-2xl backdrop-blur-md md:flex">
+              <div className="sticky bottom-4 z-20 hidden flex-wrap items-center justify-between gap-2.5 rounded-xl border border-[#D4D1C8] bg-white/95 px-3.5 py-2.5 shadow-sm backdrop-blur-sm md:flex">
                 <div className="flex flex-wrap items-center gap-1.5">
                   {(
                     [
@@ -1012,7 +1014,7 @@ export function GenerateView({
                       type="button"
                       disabled={isRefining}
                       onClick={() => onRefine(mode)}
-                      className="min-h-[36px] rounded-lg border border-white/[0.08] bg-[#111114] px-3 py-1.5 text-xs font-medium text-[#F4F4F5] transition-colors hover:border-white/[0.16] disabled:opacity-45"
+                      className="min-h-[36px] rounded-lg border border-[#E5E3DC] bg-[#F9F8F6] px-3 py-1.5 text-xs font-medium text-[#141413] transition-colors hover:border-[#D4D1C8] hover:bg-[#F2F0EB] disabled:opacity-45"
                     >
                       {isRefining ? "Refining..." : label}
                     </button>
@@ -1025,7 +1027,7 @@ export function GenerateView({
                     onClick={() =>
                       handleCopy(activeAngle.body, `body-${activeAngle.id}`)
                     }
-                    className="inline-flex min-h-[36px] items-center gap-2 rounded-lg bg-[#10B981] px-3.5 py-1.5 text-xs font-semibold text-[#09090B] transition-colors hover:bg-[#34D399]"
+                    className="inline-flex min-h-[36px] items-center gap-2 rounded-lg bg-[#1D4ED8] px-3.5 py-1.5 text-xs font-medium text-white transition-colors hover:bg-[#1E40AF]"
                   >
                     {copiedId === `body-${activeAngle.id}` ? (
                       <>
@@ -1036,7 +1038,7 @@ export function GenerateView({
                       <>
                         <CopyIcon className="h-3.5 w-3.5" />
                         <span>Copy</span>
-                        <kbd className="rounded bg-[#09090B]/15 px-1.5 py-0.5 font-mono text-[10px] font-semibold">
+                        <kbd className="rounded bg-white/20 px-1.5 py-0.5 font-mono text-[10px] font-medium">
                           ⌘⇧C
                         </kbd>
                       </>
@@ -1044,10 +1046,10 @@ export function GenerateView({
                   </button>
 
                   {/* Compact Connects & Boosted Controls */}
-                  <div className="flex items-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#111114] px-2 py-1">
+                  <div className="flex items-center gap-1.5 rounded-lg border border-[#E5E3DC] bg-[#F9F8F6] px-2 py-1">
                     <label
                       htmlFor="desktop-connects-input"
-                      className="font-mono text-[10px] font-medium text-[#71717A]"
+                      className="font-mono text-[10px] font-medium text-[#575652]"
                     >
                       Connects
                     </label>
@@ -1061,7 +1063,7 @@ export function GenerateView({
                       onChange={(e) => setConnectsInput(e.target.value)}
                       placeholder="16"
                       aria-label="Connects spent"
-                      className="h-7 w-12 rounded border border-white/[0.08] bg-[#09090B] px-1.5 text-center font-mono text-xs text-[#F4F4F5] placeholder:text-[#71717A] tabular-nums focus:border-[#10B981]/60 focus:outline-none"
+                      className="h-7 w-12 rounded border border-[#E5E3DC] bg-white px-1.5 text-center font-mono text-xs text-[#141413] placeholder:text-[#8C8A82] tabular-nums focus:border-[#1D4ED8] focus:outline-none"
                     />
                     <button
                       type="button"
@@ -1069,8 +1071,8 @@ export function GenerateView({
                       onClick={() => setIsBoosted((v) => !v)}
                       className={`inline-flex h-7 items-center gap-1 rounded border px-2 font-mono text-[11px] font-semibold transition-colors ${
                         isBoosted
-                          ? "border-[#F59E0B]/45 bg-[#F59E0B]/15 text-[#F59E0B]"
-                          : "border-white/[0.08] bg-[#09090B] text-[#71717A] hover:text-[#F4F4F5]"
+                          ? "border-[#FDE68A] bg-[#FFFBEB] text-[#B45309]"
+                          : "border-[#E5E3DC] bg-white text-[#575652] hover:text-[#141413]"
                       }`}
                     >
                       <ZapIcon className="h-3 w-3" />
@@ -1082,10 +1084,10 @@ export function GenerateView({
                     type="button"
                     disabled={markingSent || proposal.outcomeStatus === "sent"}
                     onClick={handleMarkSent}
-                    className={`inline-flex min-h-[36px] items-center gap-2 rounded-lg border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                    className={`inline-flex min-h-[36px] items-center gap-2 rounded-lg border px-3.5 py-1.5 text-xs font-medium transition-colors ${
                       proposal.outcomeStatus === "sent"
-                        ? "border-[#10B981]/35 bg-[#10B981]/15 text-[#10B981]"
-                        : "border-white/[0.08] bg-[#111114] text-[#F4F4F5] hover:border-white/[0.16]"
+                        ? "border-[#99F6E4] bg-[#F0FDFA] text-[#0F766E]"
+                        : "border-[#E5E3DC] bg-[#F9F8F6] text-[#141413] hover:border-[#D4D1C8] hover:bg-[#F2F0EB]"
                     }`}
                   >
                     <SendIcon className="h-3.5 w-3.5" />
@@ -1093,7 +1095,7 @@ export function GenerateView({
                       {proposal.outcomeStatus === "sent" ? "Sent" : "Mark Sent"}
                     </span>
                     {proposal.outcomeStatus !== "sent" && (
-                      <kbd className="rounded bg-[#18181B] px-1.5 py-0.5 font-mono text-[10px] text-[#A1A1AA]">
+                      <kbd className="rounded border border-[#E5E3DC] bg-white px-1.5 py-0.5 font-mono text-[10px] text-[#575652]">
                         ⌘S
                       </kbd>
                     )}
@@ -1107,7 +1109,7 @@ export function GenerateView({
 
       {/* Sticky Mobile Thumb-Zone Action Bar (< 768px) */}
       {proposal && activeAngle && (
-        <div className="safe-bottom fixed inset-x-0 bottom-0 z-40 border-t border-white/[0.08] bg-[#111114]/95 px-3 pt-2.5 backdrop-blur-md md:hidden">
+        <div className="safe-bottom fixed inset-x-0 bottom-0 z-40 border-t border-[#E5E3DC] bg-white/95 px-3 pt-2.5 backdrop-blur-sm md:hidden">
           <div className="mx-auto max-w-lg space-y-2">
             <div className="grid grid-cols-3 gap-1.5">
               {(
@@ -1122,17 +1124,17 @@ export function GenerateView({
                   type="button"
                   disabled={isRefining}
                   onClick={() => onRefine(mode)}
-                  className="min-h-[34px] rounded-lg border border-white/[0.08] bg-[#18181B] px-2 py-1 text-xs font-medium text-[#F4F4F5] active:border-white/[0.16] disabled:opacity-45"
+                  className="min-h-[34px] rounded-lg border border-[#E5E3DC] bg-[#F9F8F6] px-2 py-1 text-xs font-medium text-[#141413] active:bg-[#F2F0EB] disabled:opacity-45"
                 >
                   {isRefining ? "..." : label}
                 </button>
               ))}
             </div>
-            <div className="flex items-center justify-between gap-2 rounded-lg border border-white/[0.08] bg-[#09090B] px-2.5 py-1.5">
+            <div className="flex items-center justify-between gap-2 rounded-lg border border-[#E5E3DC] bg-[#F9F8F6] px-2.5 py-1.5">
               <div className="flex items-center gap-1.5">
                 <label
                   htmlFor="mobile-connects-input"
-                  className="font-mono text-[11px] text-[#A1A1AA]"
+                  className="font-mono text-[11px] text-[#575652]"
                 >
                   Connects
                 </label>
@@ -1146,7 +1148,7 @@ export function GenerateView({
                   onChange={(e) => setConnectsInput(e.target.value)}
                   placeholder="16"
                   aria-label="Connects spent"
-                  className="h-7 w-14 rounded border border-white/[0.08] bg-[#18181B] px-1.5 text-center font-mono text-xs text-[#F4F4F5] placeholder:text-[#71717A] tabular-nums focus:border-[#10B981]/60 focus:outline-none"
+                  className="h-7 w-14 rounded border border-[#E5E3DC] bg-white px-1.5 text-center font-mono text-xs text-[#141413] placeholder:text-[#8C8A82] tabular-nums focus:border-[#1D4ED8] focus:outline-none"
                 />
               </div>
               <button
@@ -1155,8 +1157,8 @@ export function GenerateView({
                 onClick={() => setIsBoosted((v) => !v)}
                 className={`inline-flex h-7 items-center gap-1 rounded border px-2.5 font-mono text-[11px] font-semibold transition-colors ${
                   isBoosted
-                    ? "border-[#F59E0B]/45 bg-[#F59E0B]/15 text-[#F59E0B]"
-                    : "border-white/[0.08] bg-[#18181B] text-[#A1A1AA]"
+                    ? "border-[#FDE68A] bg-[#FFFBEB] text-[#B45309]"
+                    : "border-[#E5E3DC] bg-white text-[#575652]"
                 }`}
               >
                 <ZapIcon className="h-3 w-3" />
@@ -1169,7 +1171,7 @@ export function GenerateView({
                 onClick={() =>
                   handleCopy(activeAngle.body, `mobile-body-${activeAngle.id}`)
                 }
-                className="flex min-h-[42px] items-center justify-center gap-1.5 rounded-lg bg-[#10B981] px-3 py-2 text-sm font-semibold text-[#09090B] active:bg-[#34D399]"
+                className="flex min-h-[42px] items-center justify-center gap-1.5 rounded-lg bg-[#1D4ED8] px-3 py-2 text-sm font-medium text-white active:bg-[#1E40AF]"
               >
                 {copiedId === `mobile-body-${activeAngle.id}` ? (
                   <>
@@ -1187,10 +1189,10 @@ export function GenerateView({
                 type="button"
                 disabled={markingSent || proposal.outcomeStatus === "sent"}
                 onClick={handleMarkSent}
-                className={`flex min-h-[42px] items-center justify-center gap-1.5 rounded-lg border px-3 py-2 text-sm font-semibold ${
+                className={`flex min-h-[42px] items-center justify-center gap-1.5 rounded-lg border px-3 py-2 text-sm font-medium ${
                   proposal.outcomeStatus === "sent"
-                    ? "border-[#10B981]/35 bg-[#10B981]/15 text-[#10B981]"
-                    : "border-white/[0.08] bg-[#18181B] text-[#F4F4F5]"
+                    ? "border-[#99F6E4] bg-[#F0FDFA] text-[#0F766E]"
+                    : "border-[#E5E3DC] bg-[#F9F8F6] text-[#141413]"
                 }`}
               >
                 <SendIcon className="h-4 w-4" />
@@ -1216,17 +1218,17 @@ function LintMetric({
   ok: boolean;
 }) {
   return (
-    <div className="rounded-md border border-white/[0.06] bg-[#111114] px-2.5 py-2">
-      <div className="text-[11px] font-medium text-[#A1A1AA]">{label}</div>
+    <div className="rounded-md border border-[#E5E3DC] bg-white px-2.5 py-2">
+      <div className="text-[11px] font-medium text-[#575652]">{label}</div>
       <div className="mt-0.5 flex items-baseline justify-between gap-1">
         <span
           className={`font-mono text-sm font-semibold tabular-nums ${
-            ok ? "text-[#10B981]" : "text-[#F59E0B]"
+            ok ? "text-[#0F766E]" : "text-[#B45309]"
           }`}
         >
           {value}
         </span>
-        <span className="font-mono text-[10px] text-[#71717A]">{target}</span>
+        <span className="font-mono text-[10px] text-[#8C8A82]">{target}</span>
       </div>
     </div>
   );

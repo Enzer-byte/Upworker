@@ -55,7 +55,13 @@ export interface ProofMatch {
 }
 
 export interface LintIssue {
-  gate: "fact_check" | "banned_scan" | "readability_rhythm" | "secret_keyword" | "length";
+  gate:
+    | "fact_check"
+    | "banned_scan"
+    | "readability_rhythm"
+    | "secret_keyword"
+    | "tos_safety"
+    | "length";
   severity: "error" | "warning";
   message: string;
   snippet?: string;
@@ -127,7 +133,9 @@ export interface RefineProposalRequest {
 export type ReplyTone =
   | "technical_deep_dive"
   | "concise_executive"
-  | "audit_followup";
+  | "audit_followup"
+  | "answer_and_pivot"
+  | "three_day_followup";
 
 export interface GenerateReplyRequest {
   clientMessage: string;
